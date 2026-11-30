@@ -33,7 +33,7 @@
       position: sticky;
       top: 0;
       z-index: 10;
-      height: 72px;
+      height: 78px;
       background: #fff;
       border-bottom: 1px solid #e5e8ef;
     }
@@ -48,25 +48,34 @@
     .logo {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
       color: #09265a;
-      font-size: 19px;
-      font-weight: bold;
+      text-decoration: none;
     }
 
     .logo img {
-      width: 34px;
-      height: 34px;
+      width: 48px;
+      height: 48px;
       object-fit: contain;
     }
 
-    .logo span,
-    .label { color: #2167dc; }
+    .logo-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
 
-    .label {
-      font-size: 13px;
+    .logo-text .ko {
+      font-size: 18px;
       font-weight: bold;
-      letter-spacing: 1px;
+      color: #09265a;
+    }
+
+    .logo-text .en {
+      font-size: 11px;
+      color: #666;
+      margin-top: 2px;
+      line-height: 1.3;
     }
 
     /* ===== 메뉴 버튼 ===== */
@@ -105,7 +114,7 @@
       background: currentColor;
     }
 
-    /* ===== 사이드 메뉴 (화면 절반) ===== */
+    /* ===== 사이드 메뉴 ===== */
     .menu-overlay {
       position: fixed;
       inset: 0;
@@ -130,13 +139,10 @@
       background: #061630;
       transform: translateX(100%);
       transition: transform .4s ease;
+      overflow-y: auto;
     }
 
-    body.menu-open .menu-overlay {
-      opacity: 1;
-      visibility: visible;
-    }
-
+    body.menu-open .menu-overlay { opacity: 1; visibility: visible; }
     body.menu-open .menu-panel { transform: none; }
 
     .menu-head {
@@ -169,38 +175,76 @@
       list-style: none;
     }
 
-    .menu-list a {
+    .menu-list > li > a,
+    .menu-list > li > .sub-toggle {
+      width: 100%;
       display: flex;
       align-items: center;
       gap: 16px;
       padding: 20px 0;
+      color: #fff;
       font-size: 22px;
       font-weight: bold;
-      border-bottom: 1px solid rgba(255, 255, 255, .12);
+      text-align: left;
+      cursor: pointer;
+      border: 0;
+      border-bottom: 1px solid rgba(255,255,255,.12);
+      background: none;
       transition: .25s;
     }
 
-    .menu-list a span {
+    .menu-list a span,
+    .menu-list .sub-toggle span {
       color: #8ec8ff;
       font-size: 13px;
       letter-spacing: 1px;
     }
 
-    .menu-list a::after {
-      content: "→";
-      margin-left: auto;
+    .menu-list > li > a:hover,
+    .menu-list > li > a.active,
+    .menu-list > li > .sub-toggle:hover,
+    .menu-list > li.open > .sub-toggle {
       color: #86cbff;
-      opacity: 0;
-      transform: translateX(-10px);
-      transition: .25s;
     }
 
-    .menu-list a:hover,
-    .menu-list a.active { color: #86cbff; }
+    .arrow {
+      margin-left: auto;
+      font-size: 15px;
+      font-style: normal;
+      transition: transform .3s ease;
+    }
 
-    .menu-list a:hover::after {
-      opacity: 1;
-      transform: none;
+    .menu-list > li.open .arrow {
+      transform: rotate(180deg);
+    }
+
+    .submenu {
+      margin: 0;
+      padding: 0 0 0 38px;
+      list-style: none;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height .35s ease, padding .35s ease;
+    }
+
+    .menu-list > li.open .submenu {
+      max-height: 300px;
+      padding: 14px 0 16px 38px;
+      border-bottom: 1px solid rgba(255,255,255,.12);
+    }
+
+    .submenu a {
+      display: block;
+      padding: 8px 0;
+      color: #b9cdf0;
+      font-size: 16px;
+      font-weight: bold;
+      transition: .2s;
+    }
+
+    .submenu a:hover,
+    .submenu a.active {
+      color: #86cbff;
     }
 
     .menu-foot {
@@ -287,7 +331,6 @@
       box-shadow: 0 14px 28px #09265a22;
     }
 
-    /* 사진 (없으면 실루엣) */
     .photo {
       position: relative;
       aspect-ratio: 3 / 4;
@@ -434,16 +477,45 @@
 
     /* ===== 푸터 ===== */
     footer {
-      padding: 38px 0;
-      color: #b9c2d2;
+      background: #0a1a3a;
+      padding: 40px 0;
+      color: #a8b8d0;
       font-size: 14px;
-      line-height: 1.9;
-      background: #08152d;
     }
 
-    footer strong {
-      color: #fff;
-      font-size: 18px;
+    .footer-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      gap: 40px;
+    }
+
+    .footer-logo img {
+      height: 70px;
+      width: auto;
+    }
+
+    .footer-info {
+      line-height: 1.7;
+    }
+
+    .footer-info .dept {
+      font-size: 15px;
+      font-weight: 600;
+      color: #d0d9eb;
+      margin-bottom: 4px;
+    }
+
+    .footer-info .address {
+      font-size: 13.5px;
+      margin-bottom: 6px;
+    }
+
+    .footer-info .copyright {
+      font-size: 13px;
+      color: #8a9ab8;
     }
 
     /* ===== 반응형 ===== */
@@ -460,26 +532,16 @@
     }
 
     @media (max-width: 650px) {
-      header,
-      .menu-head { height: 65px; }
-
+      header, .menu-head { height: 65px; }
       .logo { gap: 6px; font-size: 15px; }
       .logo img { width: 27px; height: 27px; }
       .menu-btn { padding: 8px 11px; font-size: 13px; }
-
       .menu-panel { width: 85%; padding: 0 26px; }
-      .menu-list a { padding: 17px 0; font-size: 19px; }
-
+      .menu-list > li > a, .menu-list > li > .sub-toggle { padding: 17px 0; font-size: 19px; }
       .page-hero { padding: 60px 0 50px; }
       main section { padding: 50px 0; scroll-margin-top: 65px; }
       h2 { font-size: 26px; }
-
-      .section-head {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 6px;
-      }
-
+      .section-head { flex-direction: column; align-items: flex-start; gap: 6px; }
       .info { padding: 16px 14px 18px; }
       .name { font-size: 19px; }
       .company dd { font-size: 14px; }
@@ -489,15 +551,17 @@
 </head>
 
 <body>
+  <!-- 헤더 -->
   <header>
     <div class="wrap">
-      <a class="logo" href="index.html">
-        <img src="images/log.svg" alt="광주여자대학교 로고">
-        <span>광주여자대학교 <span>AI미디어콘텐츠학과</span></span>
+      <a class="logo" href="team.html">
+        <img src="images/log.png" alt="로고">
+        <div class="logo-text">
+          <span class="ko">광주여자대학교 AI미디어콘텐츠학과</span>
+          <span class="en">Kwangju Women's University<br>Department of AI Media Contents</span>
+        </div>
       </a>
-      <button class="menu-btn" id="menuBtn" aria-label="메뉴 열기">
-        MENU <span class="burger"><i></i><i></i><i></i></span>
-      </button>
+      <button class="menu-btn" id="menuBtn">MENU <span class="burger"><i></i><i></i><i></i></span></button>
     </div>
   </header>
 
@@ -506,13 +570,28 @@
   <nav class="menu-panel">
     <div class="menu-head">
       <small>MENU</small>
-      <button class="menu-close" id="menuClose" aria-label="메뉴 닫기">&times;</button>
+      <button class="menu-close" id="menuClose">&times;</button>
     </div>
     <ul class="menu-list">
-      <li><a href="index.html#home"><span>01</span>홈</a></li>
-  <li><a href="index.html#professor"><span>02</span>교수진 소개</a></li>
-  <li><a href="index.html#activity"><span>03</span>학생활동</a></li>
-  <li><a href="job.html" class="active"><span>04</span>취업현황</a></li>
+      <li><a href="team.html"><span>01</span>홈</a></li>
+      <li class="has-sub">
+        <button type="button" class="sub-toggle"><span>02</span>학생활동 <i class="arrow">▾</i></button>
+        <ul class="submenu">
+          <li><a href="award.html">· 수상</a></li>
+          <li><a href="event.html">· 행사</a></li>
+          <li><a href="portfolio.html">· 포트폴리오</a></li>
+        </ul>
+      </li>
+      <li class="has-sub">
+        <button type="button" class="sub-toggle"><span>03</span>학과상징 <i class="arrow">▾</i></button>
+        <ul class="submenu">
+          <li><a href="symbol.html">· UI</a></li>
+          <li><a href="symbol.html">· 마스코트</a></li>
+          <li><a href="symbol.html">· 캐릭터</a></li>
+        </ul>
+      </li>
+      <li><a href="professor.html"><span>04</span>교수진 소개</a></li>
+      <li><a href="job.html"><span>05</span>취업현황</a></li>
     </ul>
     <div class="menu-foot">광주여자대학교 AI미디어콘텐츠학과</div>
   </nav>
@@ -522,7 +601,7 @@
     <div class="wrap">
       <small>EMPLOYMENT STATUS</small>
       <h1>취업현황</h1>
-      <div class="breadcrumb"><a href="index.html">HOME</a> &gt; 취업현황</div>
+      <div class="breadcrumb"><a href="team.html">HOME</a> &gt; 취업현황</div>
     </div>
   </div>
 
@@ -565,42 +644,63 @@
           </table>
         </div>
 
-        <a class="back" href="index.html">← 메인으로 돌아가기</a>
+        <a class="back" href="team.html">← 메인으로 돌아가기</a>
       </div>
     </section>
   </main>
 
+  <!-- 푸터 -->
   <footer>
-    <div class="wrap">
-      <strong>광주여자대학교 AI미디어콘텐츠학과</strong><br>
-      광주광역시 광산구 여대길 201 광주여자대학교<br>
-      © 2026 Gwangju Women's University. All Rights Reserved.
+    <div class="footer-inner">
+      <div class="footer-logo">
+        <img src="images/log2.png" alt="광주여자대학교 로고">
+      </div>
+      <div class="footer-info">
+        <div class="dept">광주여자대학교 AI미디어콘텐츠학과</div>
+        <div class="address">광주광역시 광산구 여대길 201 광주여자대학교</div>
+        <div class="copyright">© 2026 Gwangju Women's University. All Rights Reserved.</div>
+      </div>
     </div>
   </footer>
 
   <script>
     /* ===== 사이드 메뉴 ===== */
-    function openMenu()  { document.body.classList.add("menu-open"); }
     function closeMenu() { document.body.classList.remove("menu-open"); }
 
-    document.getElementById("menuBtn").addEventListener("click", openMenu);
+    document.getElementById("menuBtn").addEventListener("click", () => document.body.classList.add("menu-open"));
     document.getElementById("menuClose").addEventListener("click", closeMenu);
     document.getElementById("menuOverlay").addEventListener("click", closeMenu);
-    document.querySelectorAll(".menu-list a").forEach(a => a.addEventListener("click", closeMenu));
     document.addEventListener("keydown", e => { if (e.key === "Escape") closeMenu(); });
 
-    /* ===== 졸업생 목록 =====
-       - photo : 학생 사진 경로 (없으면 기본 실루엣)
-       - type  : "취업" 또는 "인턴" */
+    /* ===== 아코디언 메뉴 ===== */
+    document.querySelectorAll(".has-sub").forEach(li => {
+      const toggle = li.querySelector(".sub-toggle");
+      if (toggle) {
+        toggle.addEventListener("click", () => li.classList.toggle("open"));
+      }
+    });
+
+    /* 현재 페이지 활성화 */
+    const nowPage = location.pathname.split("/").pop() || "team.html";
+    document.querySelectorAll(".menu-list a").forEach(a => {
+      if (a.getAttribute("href") === nowPage) {
+        a.classList.add("active");
+        if (a.closest(".submenu")) {
+          a.closest(".has-sub").classList.add("open");
+        }
+      }
+    });
+
+    /* ===== 졸업생 목록 (사진 경로 수정) ===== */
     const students = [
-      { id: "21학번", name: "김OO", company: "(주)AtoZSystem",     job: "식약처 정보시스템 유지보수", type: "취업", photo: "images/student1.jpg" },
-      { id: "21학번", name: "이OO", company: "(주)AtoZSystem",     job: "식약처 정보시스템 유지보수", type: "취업", photo: "images/student2.jpg" },
-      { id: "21학번", name: "박OO", company: "(주)AtoZSystem",     job: "인턴 근무",                 type: "인턴", photo: "images/student3.jpg" },
-      { id: "21학번", name: "최OO", company: "(주)KS산업안전협회", job: "LMS시스템 콘텐츠 개발",      type: "취업", photo: "images/student4.jpg" },
-      { id: "21학번", name: "정OO", company: "(주)아토모스",       job: "데이터사이언티스트",         type: "취업", photo: "images/student5.jpg" },
-      { id: "21학번", name: "강OO", company: "ABC마트",            job: "온라인시스템 관리",          type: "취업", photo: "images/student6.jpg" },
-      { id: "21학번", name: "조OO", company: "한국도로공사",       job: "무인시스템 관리",            type: "취업", photo: "images/student7.jpg" },
-      { id: "21학번", name: "윤OO", company: "(주)국제커리어",     job: "컨설턴트",                   type: "취업", photo: "images/student8.jpg" }
+      { id: "21학번", name: "김OO", company: "(주)AtoZSystem",     job: "식약처 정보시스템 유지보수", type: "취업", photo: "images/st1.jpeg" },
+      { id: "21학번", name: "이OO", company: "(주)AtoZSystem",     job: "식약처 정보시스템 유지보수", type: "취업", photo: "images/st2.jpeg" },
+      { id: "21학번", name: "박OO", company: "(주)AtoZSystem",     job: "인턴 근무",                 type: "인턴", photo: "images/st3.jpeg" },
+      { id: "21학번", name: "최OO", company: "(주)KS산업안전협회", job: "LMS시스템 콘텐츠 개발",      type: "취업", photo: "images/st4.jpeg" },
+      { id: "21학번", name: "정OO", company: "(주)아토모스",       job: "데이터사이언티스트",         type: "취업", photo: "images/st5.jpeg" },
+      { id: "21학번", name: "강OO", company: "ABC마트",            job: "온라인시스템 관리",          type: "취업", photo: "images/st6.jpeg" },
+      { id: "21학번", name: "조OO", company: "한국도로공사",       job: "무인시스템 관리",            type: "취업", photo: "images/st7.jpeg" },
+      { id: "21학번", name: "윤OO", company: "(주)국제커리어",     job: "컨설턴트",                   type: "취업", photo: "images/st8.jpeg" }
     ];
 
     document.getElementById("total").textContent = students.length;
