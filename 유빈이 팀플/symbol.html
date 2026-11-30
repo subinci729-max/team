@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>학과상징 | 광주여자대학교 AI미디어콘텐츠학과</title>
+  <style>
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: 'Noto Sans KR', Arial, sans-serif;
+      font-size: 17px;
+      color: #182033;
+      word-break: keep-all;
+    }
+
+    body.menu-open { overflow: hidden; }
+
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+
+    .wrap {
+      width: min(1100px, calc(100% - 40px));
+      margin: auto;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      height: 78px;
+      background: #fff;
+      border-bottom: 1px solid #e5e8ef;
+    }
+
+    header .wrap {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #09265a;
+      text-decoration: none;
+    }
+
+    .logo img {
+      width: 48px;
+      height: 48px;
+      object-fit: contain;
+    }
+
+    .logo-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+
+    .logo-text .ko {
+      font-size: 18px;
+      font-weight: bold;
+      color: #09265a;
+    }
+
+    .logo-text .en {
+      font-size: 11px;
+      color: #666;
+      margin-top: 2px;
+      line-height: 1.3;
+    }
+
+    .menu-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 14px;
+      color: #09265a;
+      font-size: 14px;
+      font-weight: bold;
+      letter-spacing: 1px;
+      cursor: pointer;
+      border: 1px solid #d9dfeb;
+      border-radius: 6px;
+      background: #fff;
+      transition: .2s;
+    }
+
+    .menu-btn:hover { color: #2167dc; border-color: #2167dc; }
+
+    .burger { display: flex; flex-direction: column; gap: 4px; width: 18px; }
+    .burger i { display: block; height: 2px; border-radius: 2px; background: currentColor; }
+
+    .menu-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 199;
+      background: rgba(6, 22, 48, .5);
+      opacity: 0;
+      visibility: hidden;
+      transition: .3s;
+    }
+
+    .menu-panel {
+      position: fixed;
+      top: 0;
+      right: 0;
+      z-index: 200;
+      width: 50%;
+      height: 100%;
+      padding: 0 50px;
+      display: flex;
+      flex-direction: column;
+      color: #fff;
+      background: #061630;
+      transform: translateX(100%);
+      transition: transform .4s ease;
+      overflow-y: auto;
+    }
+
+    body.menu-open .menu-overlay { opacity: 1; visibility: visible; }
+    body.menu-open .menu-panel { transform: none; }
+
+    .menu-head {
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(255, 255, 255, .15);
+    }
+
+    .menu-head small {
+      color: #8ec8ff;
+      font-size: 13px;
+      font-weight: bold;
+      letter-spacing: 2px;
+    }
+
+    .menu-close {
+      color: #fff;
+      font-size: 36px;
+      line-height: 1;
+      cursor: pointer;
+      border: 0;
+      background: none;
+    }
+
+    .menu-list { margin: auto 0; padding: 0; list-style: none; }
+
+    .menu-list > li > a,
+    .menu-list > li > .sub-toggle {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 20px 0;
+      color: #fff;
+      font-size: 22px;
+      font-weight: bold;
+      text-align: left;
+      cursor: pointer;
+      border: 0;
+      border-bottom: 1px solid rgba(255,255,255,.12);
+      background: none;
+      transition: .25s;
+    }
+
+    .menu-list a span,
+    .menu-list .sub-toggle span {
+      color: #8ec8ff;
+      font-size: 13px;
+      letter-spacing: 1px;
+    }
+
+    .menu-list > li > a:hover,
+    .menu-list > li > a.active,
+    .menu-list > li > .sub-toggle:hover,
+    .menu-list > li.open > .sub-toggle {
+      color: #86cbff;
+    }
+
+    .arrow {
+      margin-left: auto;
+      font-size: 15px;
+      font-style: normal;
+      transition: transform .3s ease;
+    }
+
+    .menu-list > li.open .arrow {
+      transform: rotate(180deg);
+    }
+
+    .submenu {
+      margin: 0;
+      padding: 0 0 0 38px;
+      list-style: none;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height .35s ease, padding .35s ease;
+    }
+
+    .menu-list > li.open .submenu {
+      max-height: 300px;
+      padding: 14px 0 16px 38px;
+      border-bottom: 1px solid rgba(255,255,255,.12);
+    }
+
+    .submenu a {
+      display: block;
+      padding: 8px 0;
+      color: #b9cdf0;
+      font-size: 16px;
+      font-weight: bold;
+      transition: .2s;
+    }
+
+    .submenu a:hover,
+    .submenu a.active {
+      color: #86cbff;
+    }
+
+    .menu-foot { padding: 26px 0; color: #8a9ab8; font-size: 13px; }
+
+    .symbol-hero {
+      background: linear-gradient(135deg, #09265a 0%, #2167dc 100%);
+      color: #fff;
+      padding: 100px 0 80px;
+      text-align: center;
+    }
+
+    .symbol-hero h1 {
+      font-size: 52px;
+      font-weight: 800;
+      margin: 0 0 16px;
+      letter-spacing: -2px;
+    }
+
+    .symbol-hero p {
+      font-size: 20px;
+      color: #c5d9ff;
+      margin: 0;
+    }
+
+    .symbol-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin: 40px 0 60px;
+      flex-wrap: wrap;
+    }
+
+    .symbol-tabs button {
+      padding: 14px 32px;
+      font-size: 17px;
+      font-weight: 700;
+      border: 2px solid #2167dc;
+      background: #fff;
+      color: #2167dc;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .symbol-tabs button.active {
+      background: #2167dc;
+      color: #fff;
+      border-color: #2167dc;
+    }
+
+    .symbol-tabs button:hover:not(.active) {
+      background: #f0f6ff;
+    }
+
+    .symbol-section {
+      display: none;
+      padding: 40px 0 80px;
+    }
+
+    .symbol-section.active {
+      display: block;
+    }
+
+    .symbol-content {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .symbol-content h2 {
+      font-size: 36px;
+      color: #09265a;
+      margin-bottom: 30px;
+      border-bottom: 4px solid #2167dc;
+      padding-bottom: 12px;
+      display: inline-block;
+    }
+
+    .logo-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 70px;
+      align-items: flex-start;
+    }
+
+    .logo-left {
+      text-align: center;
+      padding-top: 20px;
+    }
+
+    .logo-left img {
+      max-width: 300px;
+      width: 100%;
+      height: auto;
+    }
+
+    .logo-right {
+      font-size: 18px;
+      line-height: 1.85;
+      color: #455166;
+    }
+
+    .logo-right p {
+      margin-bottom: 20px;
+    }
+
+    .logo-right strong {
+      color: #09265a;
+      font-size: 20px;
+    }
+
+    footer {
+      background: #0a1a3a;
+      padding: 40px 0;
+      color: #a8b8d0;
+      font-size: 14px;
+    }
+
+    .footer-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      gap: 40px;
+    }
+
+    .footer-logo img {
+      height: 70px;
+      width: auto;
+    }
+
+    .footer-info {
+      line-height: 1.7;
+    }
+
+    .footer-info .dept {
+      font-size: 15px;
+      font-weight: 600;
+      color: #d0d9eb;
+      margin-bottom: 4px;
+    }
+
+    .footer-info .address {
+      font-size: 13.5px;
+      margin-bottom: 6px;
+    }
+
+    .footer-info .copyright {
+      font-size: 13px;
+      color: #8a9ab8;
+    }
+
+    /* ===== 코잉이 마스코트 전용 스타일 ===== */
+    .mascot-header {
+      margin-bottom: 50px;
+    }
+    .mascot-name {
+      font-size: 48px;
+      font-weight: 900;
+      color: #09265a;
+      margin: 0 0 12px;
+      position: relative;
+      display: inline-block;
+    }
+    .mascot-name::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -10px;
+      width: 100%;
+      height: 5px;
+      background: #2167dc;
+      border-radius: 3px;
+    }
+    .mascot-sub {
+      font-size: 22px;
+      font-weight: 700;
+      color: #2167dc;
+      margin-top: 30px;
+      margin-bottom: 25px;
+    }
+    .mascot-desc {
+      font-size: 17px;
+      line-height: 1.85;
+      color: #455166;
+      max-width: 820px;
+    }
+
+    .mascot-main {
+      text-align: center;
+      margin: 60px 0 80px;
+    }
+    .mascot-main img {
+      max-width: 520px;
+      width: 100%;
+      height: auto;
+    }
+
+    .mascot-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 50px 60px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    .mascot-item {
+      text-align: center; /* 설명 글 가운데 정렬 */
+    }
+    .mascot-item img {
+      width: 140px;      /* 원형 사진 크기 키움 */
+      height: 140px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-bottom: 18px;
+    }
+    .mascot-item p {
+      font-size: 25px;
+      line-height: 1.75;
+      color: #455166;
+      text-align: center; /* 설명 글 가운데 정렬 */
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 헤더 -->
+  <header>
+    <div class="wrap">
+      <a class="logo" href="team.html">
+        <img src="images/log.png" alt="로고">
+        <div class="logo-text">
+          <span class="ko">광주여자대학교 AI미디어콘텐츠학과</span>
+          <span class="en">Kwangju Women's University<br>Department of AI Media Contents</span>
+        </div>
+      </a>
+      <button class="menu-btn" id="menuBtn">MENU <span class="burger"><i></i><i></i><i></i></span></button>
+    </div>
+  </header>
+
+  <!-- 메뉴 패널 -->
+  <div class="menu-overlay" id="menuOverlay"></div>
+  <nav class="menu-panel">
+    <div class="menu-head">
+      <small>MENU</small>
+      <button class="menu-close" id="menuClose">&times;</button>
+    </div>
+    <ul class="menu-list">
+      <li><a href="team.html"><span>01</span>홈</a></li>
+      <li class="has-sub">
+        <button type="button" class="sub-toggle"><span>02</span>학생활동 <i class="arrow">▾</i></button>
+        <ul class="submenu">
+          <li><a href="award.html">· 수상</a></li>
+          <li><a href="event.html">· 행사</a></li>
+          <li><a href="portfolio.html">· 포트폴리오</a></li>
+        </ul>
+      </li>
+      <li class="has-sub">
+        <button type="button" class="sub-toggle"><span>03</span>학과상징 <i class="arrow">▾</i></button>
+        <ul class="submenu">
+          <li><a href="symbol.html">· UI</a></li>
+          <li><a href="symbol.html">· 마스코트</a></li>
+          <li><a href="symbol.html">· 캐릭터</a></li>
+        </ul>
+      </li>
+      <li><a href="professor.html"><span>04</span>교수진 소개</a></li>
+      <li><a href="job.html"><span>05</span>취업현황</a></li>
+    </ul>
+    <div class="menu-foot">광주여자대학교 AI미디어콘텐츠학과</div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="symbol-hero">
+    <div class="wrap">
+      <h1>학과상징</h1>
+      <p>AI미디어콘텐츠학과의 정체성을 담은 상징물</p>
+    </div>
+  </section>
+
+  <!-- 탭 메뉴 -->
+  <div class="wrap">
+    <div class="symbol-tabs">
+      <button class="tab-btn active" data-target="logo">UI</button>
+      <button class="tab-btn" data-target="mascot">마스코트</button>
+      <button class="tab-btn" data-target="character">캐릭터</button>
+    </div>
+  </div>
+
+  <!-- UI 섹션 -->
+  <section id="logo" class="symbol-section active">
+    <div class="wrap">
+      <div class="symbol-content">
+        <h2>SYMBOL</h2>
+        
+        <div class="logo-grid">
+          <div class="logo-left">
+            <img src="images/log.png" alt="AI미디어콘텐츠학과 로고">
+          </div>
+
+          <div class="logo-right">
+            <p>AI미디어콘텐츠 학과의 로고는 인공지능(AI)과 미디어 콘텐츠의 융합을 바탕으로 제작되었으며, 창의적인 아이디어와 첨단 기술을 통해 새로운 가능성을 만들어 나가는 학과의 정체성을 담고 있다.</p>
+            
+            <p><strong>기술과 창의성의 만남 “AI & MEDIA”</strong><br>
+            로고의 파란색은 신뢰와 지성, 미래지향적인 기술을 상징하며, 원형 테두리는 학과 구성원들의 연결과 화합을 의미한다. 이를 통해 함께 성장하며 미래를 만들어 나가는 학과의 모습을 표현하였다.</p>
+            
+            <p><strong>새로운 콘텐츠의 시작 “PLAY & PIXEL”</strong><br>
+            AI 글자 안에 담긴 재생 버튼은 영상과 미디어 콘텐츠 제작을 의미하며, 주변의 사각형 요소는 디지털 픽셀과 다양한 콘텐츠의 확장 가능성을 나타낸다.</p>
+
+            <div style="margin-top: 35px; display: flex; align-items: center; gap: 18px;">
+              <div>
+                <strong style="font-size: 17px; color: #09265a; display: block; margin-bottom: 8px;">대표 색상</strong>
+                <div style="display: flex; align-items: center; gap: 14px;">
+                  <div style="width: 68px; height: 68px; background: #2167dc; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);"></div>
+                  <span style="font-size: 21px; font-weight: 600; color: #09265a;">#2167dc</span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <h2 style="margin-top: 80px;">LOGO</h2>
+        <div style="text-align: center; margin-top: 30px;">
+          <img src="images/logo.png" alt="LOGO" style="max-width: 470px; width: 100%; height: auto;">
+        </div>
+
+        <h2 style="margin-top: 80px;">SIGNATURE</h2>
+        <div style="text-align: center; margin-top: 30px;">
+          <img src="images/signature.png" alt="광주여자대학교 Signature" style="max-width: 600px; width: 100%; height: auto;">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 마스코트 섹션 (코잉이) -->
+  <section id="mascot" class="symbol-section">
+    <div class="wrap">
+
+      <div class="mascot-header">
+        <h2 class="mascot-name">코잉이 (COING)</h2>
+        <div class="mascot-sub">코딩 + ing</div>
+        <p class="mascot-desc">
+          AI와 미디어를 사랑하는 명랑한 고양이, 코잉이.<br>
+          언제나 새로운 콘텐츠를 만들어내는 밝은 에너지와 창의성을 상징하며,<br>
+          학과 구성원들의 든든한 친구이자 영감의 원천이 되어준다.
+        </p>
+      </div>
+
+      <div class="mascot-main">
+        <img src="images/coing.png" alt="코잉이">
+      </div>
+
+      <div class="mascot-grid">
+        <div class="mascot-item">
+          <img src="images/coing_cat.png" alt="">
+          <p>고양이의 모습 – 친근하고 귀여운 고양이 캐릭터</p>
+        </div>
+        <div class="mascot-item">
+          <img src="images/coing_headset.png" alt="">
+          <p>헤드셋 – 디지털 기술과 미디어 소통을 표현</p>
+        </div>
+        <div class="mascot-item">
+          <img src="images/coing_jacket.png" alt="">
+          <p>과잠 – 광주여대 AI미디어콘텐츠 학과를 상징</p>
+        </div>
+        <div class="mascot-item">
+          <img src="images/coing_active.png" alt="">
+          <p>활발하고 호기심 많은 성격 – 새로운 기술과 콘텐츠에 도전하는 밝은 성격을 표현</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 캐릭터 섹션 -->
+  <section id="character" class="symbol-section">
+    <div class="wrap">
+      <div class="symbol-content">
+        <h2>캐릭터</h2>
+        <p style="font-size:19px; line-height:1.8;">학과 공식 캐릭터는 현재 개발 중입니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-logo">
+        <img src="images/log2.png" alt="광주여자대학교 로고">
+      </div>
+      <div class="footer-info">
+        <div class="dept">광주여자대학교 AI미디어콘텐츠학과</div>
+        <div class="address">광주광역시 광산구 여대길 201 광주여자대학교</div>
+        <div class="copyright">© 2026 Gwangju Women's University. All Rights Reserved.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function closeMenu() { document.body.classList.remove("menu-open"); }
+    document.getElementById("menuBtn").addEventListener("click", () => document.body.classList.add("menu-open"));
+    document.getElementById("menuClose").addEventListener("click", closeMenu);
+    document.getElementById("menuOverlay").addEventListener("click", closeMenu);
+
+    document.querySelectorAll(".has-sub").forEach(li => {
+      const toggle = li.querySelector(".sub-toggle");
+      if (toggle) toggle.addEventListener("click", () => li.classList.toggle("open"));
+    });
+
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const sections = document.querySelectorAll('.symbol-section');
+
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        tabBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const target = btn.dataset.target;
+        sections.forEach(sec => {
+          sec.classList.remove('active');
+          if (sec.id === target) sec.classList.add('active');
+        });
+      });
+    });
+
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") closeMenu();
+    });
+  </script>
+</body>
+</html>

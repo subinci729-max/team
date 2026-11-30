@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>광주여자대학교 AI미디어콘텐츠학과</title>
+
+  <style>
+    /* 기존 스타일은 그대로 유지 */
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: Arial, "Noto Sans KR", sans-serif;
+      font-size: 17px;
+      color: #182033;
+      word-break: keep-all;
+    }
+
+    body.menu-open,
+    body.modal-open { overflow: hidden; }
+
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+
+    .wrap {
+      width: min(1100px, calc(100% - 40px));
+      margin: auto;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      height: 72px;
+      background: #fff;
+      border-bottom: 1px solid #e5e8ef;
+    }
+
+    header .wrap {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #09265a;
+      font-size: 19px;
+      font-weight: bold;
+    }
+
+    .logo img { width: 48px; height: 48px; object-fit: contain; }
+
+    .logo span,
+    .label { color: #2167dc; }
+
+    .label {
+      font-size: 13px;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+
+    .menu-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 14px;
+      color: #09265a;
+      font-size: 14px;
+      font-weight: bold;
+      letter-spacing: 1px;
+      cursor: pointer;
+      border: 1px solid #d9dfeb;
+      border-radius: 6px;
+      background: #fff;
+      transition: .2s;
+    }
+
+    .menu-btn:hover { color: #2167dc; border-color: #2167dc; }
+
+    .burger { display: flex; flex-direction: column; gap: 4px; width: 18px; }
+    .burger i { display: block; height: 2px; border-radius: 2px; background: currentColor; }
+
+    .menu-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 199;
+      background: rgba(6, 22, 48, .5);
+      opacity: 0;
+      visibility: hidden;
+      transition: .3s;
+    }
+
+    .menu-panel {
+      position: fixed;
+      top: 0;
+      right: 0;
+      z-index: 200;
+      width: 50%;
+      height: 100%;
+      padding: 0 50px;
+      display: flex;
+      flex-direction: column;
+      color: #fff;
+      background: #061630;
+      transform: translateX(100%);
+      transition: transform .4s ease;
+      overflow-y: auto;
+    }
+
+    body.menu-open .menu-overlay { opacity: 1; visibility: visible; }
+    body.menu-open .menu-panel { transform: none; }
+
+    .menu-head {
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(255, 255, 255, .15);
+    }
+
+    .menu-head small {
+      color: #8ec8ff;
+      font-size: 13px;
+      font-weight: bold;
+      letter-spacing: 2px;
+    }
+
+    .menu-close {
+      color: #fff;
+      font-size: 36px;
+      line-height: 1;
+      cursor: pointer;
+      border: 0;
+      background: none;
+    }
+
+    .menu-list { margin: auto 0; padding: 0; list-style: none; }
+
+    .menu-list > li > a,
+    .menu-list > li > .sub-toggle {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 20px 0;
+      color: #fff;
+      font-size: 22px;
+      font-weight: bold;
+      text-align: left;
+      cursor: pointer;
+      border: 0;
+      border-bottom: 1px solid rgba(255,255,255,.12);
+      background: none;
+      transition: .25s;
+    }
+
+    .menu-list a span,
+    .menu-list .sub-toggle span {
+      color: #8ec8ff;
+      font-size: 13px;
+      letter-spacing: 1px;
+    }
+
+    .menu-list > li > a:hover,
+    .menu-list > li > a.active,
+    .menu-list > li > .sub-toggle:hover,
+    .menu-list > li.open > .sub-toggle {
+      color: #86cbff;
+    }
+
+    .arrow {
+      margin-left: auto;
+      font-size: 15px;
+      font-style: normal;
+      transition: transform .3s ease;
+    }
+
+    .menu-list > li.open .arrow {
+      transform: rotate(180deg);
+    }
+
+    .submenu {
+      margin: 0;
+      padding: 0 0 0 38px;
+      list-style: none;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height .35s ease, padding .35s ease;
+    }
+
+    .menu-list > li.open .submenu {
+      max-height: 300px;
+      padding: 14px 0 16px 38px;
+      border-bottom: 1px solid rgba(255,255,255,.12);
+    }
+
+    .submenu a {
+      display: block;
+      padding: 8px 0;
+      color: #b9cdf0;
+      font-size: 16px;
+      font-weight: bold;
+      transition: .2s;
+    }
+
+    .submenu a:hover,
+    .submenu a.active {
+      color: #86cbff;
+    }
+
+    .menu-foot { padding: 26px 0; color: #8a9ab8; font-size: 13px; }
+
+    section {
+      padding: 80px 0;
+      scroll-margin-top: 72px;
+    }
+
+    .section-head {
+      margin-bottom: 30px;
+      padding-bottom: 18px;
+      border-bottom: 2px solid #09265a;
+    }
+
+    h2 { margin: 8px 0 0; color: #09265a; font-size: 31px; }
+
+    .hero {
+      position: relative;
+      min-height: 560px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      color: #fff;
+      background: #061630;
+      touch-action: pan-y;
+      user-select: none;
+    }
+
+    .slides {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      transition: transform .6s ease;
+    }
+
+    .slide {
+      flex: 0 0 100%;
+      height: 100%;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: rgba(6, 22, 48, .55);
+      pointer-events: none;
+    }
+
+    .hero .wrap { position: relative; z-index: 2; }
+
+    .hero-arrow {
+      position: absolute;
+      top: 50%;
+      z-index: 3;
+      width: 48px;
+      height: 48px;
+      color: #fff;
+      font-size: 26px;
+      cursor: pointer;
+      border: 0;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, .18);
+      transform: translateY(-50%);
+      transition: .2s;
+    }
+
+    .hero-arrow:hover { background: rgba(255, 255, 255, .35); }
+    .hero-arrow.prev { left: 20px; }
+    .hero-arrow.next { right: 20px; }
+
+    .hero-dots {
+      position: absolute;
+      bottom: 28px;
+      left: 50%;
+      z-index: 3;
+      display: flex;
+      gap: 8px;
+      transform: translateX(-50%);
+    }
+
+    .hero-dots button {
+      width: 10px;
+      height: 10px;
+      padding: 0;
+      cursor: pointer;
+      border: 0;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, .45);
+      transition: .3s;
+    }
+
+    .hero-dots button.active { width: 28px; background: #fff; }
+
+    .hero-text {
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero small { color: #8ec8ff; font-size: 14px; font-weight: bold; letter-spacing: 2px; }
+
+    .hero h1 {
+      margin: 15px 0;
+      font-size: clamp(39px, 6vw, 67px);
+      line-height: 1.2;
+      letter-spacing: -3px;
+    }
+
+    .hero h1 span { color: #86cbff; }
+    .hero p { color: #d7e5ff; line-height: 1.8; }
+
+    .btn {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 13px 20px;
+      color: #09265a;
+      font-size: 15px;
+      font-weight: bold;
+      background: #fff;
+      border-radius: 5px;
+    }
+
+    .activity-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .card {
+      position: relative;
+      height: 270px;
+      padding: 22px;
+      overflow: hidden;
+      display: flex;
+      align-items: flex-end;
+      color: #fff;
+      text-align: left;
+      cursor: pointer;
+      border: 0;
+      border-radius: 10px;
+      background: #09265a;
+      transition: .25s;
+    }
+
+    .card:hover { transform: translateY(-6px); box-shadow: 0 14px 25px #09265a44; }
+
+    .card img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: .35s;
+    }
+
+    .card:hover img { transform: scale(1.07); }
+
+    .card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(4, 18, 48, .92), rgba(4, 18, 48, .05));
+    }
+
+    .card-text { position: relative; z-index: 1; }
+
+    .card small {
+      display: block;
+      margin-bottom: 7px;
+      color: #a9d8ff;
+      font-size: 12px;
+      letter-spacing: 1px;
+    }
+
+    .card strong { font-size: 19px; line-height: 1.45; }
+
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      padding: 25px 15px;
+      overflow-y: auto;
+      background: #061630bb;
+    }
+
+    .modal.show { display: block; }
+
+    .modal-box {
+      position: relative;
+      width: min(880px, 100%);
+      margin: 20px auto;
+      padding: 48px;
+      background: #fff;
+      border-radius: 12px;
+    }
+
+    .close {
+      position: absolute;
+      top: 13px;
+      right: 18px;
+      color: #09265a;
+      font-size: 33px;
+      cursor: pointer;
+      border: 0;
+      background: none;
+    }
+
+    .modal-box h3 {
+      margin: 10px 0 28px;
+      color: #09265a;
+      font-size: clamp(25px, 4vw, 37px);
+      line-height: 1.4;
+    }
+
+    .modal-box img { display: block; width: 100%; margin-bottom: 25px; border-radius: 8px; }
+    .modal-box p { color: #455166; line-height: 1.9; }
+
+    .intro-banner {
+      position: relative;
+      height: 520px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      overflow: hidden;
+    }
+
+    .intro-bg {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      filter: brightness(0.55);
+    }
+
+    .intro-banner::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(6, 22, 48, 0.45);
+    }
+
+    .intro-content {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 1100px;
+      padding: 0 20px;
+    }
+
+    .intro-content h2 {
+      font-size: 42px;
+      font-weight: bold;
+      margin: 0 0 8px;
+      color: #fff;
+      text-align: center;
+      letter-spacing: -1px;
+    }
+
+    .intro-content p {
+      font-size: 17px;
+      color: #d7e5ff;
+      text-align: center;
+      margin: 0 0 50px;
+    }
+
+    .intro-links {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      width: 100%;
+    }
+
+    .intro-links a {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      width: 32%;
+      color: #fff;
+      text-decoration: none;
+      transition: all 0.25s ease;
+      cursor: pointer;
+      padding: 20px 15px;
+    }
+
+    .intro-links a:hover {
+      background: rgba(255,255,255,0.08);
+      transform: translateY(-4px);
+    }
+
+    .intro-links .num {
+      font-size: 72px;
+      font-weight: bold;
+      line-height: 1;
+      margin-bottom: 12px;
+      color: rgba(255,255,255,0.85);
+    }
+
+    .intro-links .txt {
+      font-size: 22px;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+
+    .intro-links .desc {
+      font-size: 15px;
+      color: #b9cdf0;
+      line-height: 1.6;
+      display: none;
+    }
+
+    .intro-links a:hover .desc {
+      display: block;
+    }
+
+    footer {
+      padding: 38px 0;
+      color: #b9c2d2;
+      font-size: 14px;
+      line-height: 1.9;
+      background: #08152d;
+    }
+
+    footer strong { color: #fff; font-size: 18px; }
+
+    @media (max-width: 900px) {
+      .menu-panel { width: 70%; }
+      .intro-links { flex-direction: column; gap: 30px; }
+      .intro-links a { width: 100%; }
+    }
+
+    @media (max-width: 650px) {
+      .intro-banner { height: 420px; }
+      .intro-content h2 { font-size: 32px; }
+      .intro-links .num { font-size: 48px; }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- 헤더 -->
+  <header>
+    <div class="wrap">
+      <a class="logo" href="team.html">
+        <img src="images/log.png" alt="광주여자대학교 로고">
+        <span>광주여자대학교 <span>AI미디어콘텐츠학과</span></span>
+      </a>
+      <button class="menu-btn" id="menuBtn" aria-label="메뉴 열기">
+        MENU <span class="burger"><i></i><i></i><i></i></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- 메뉴 패널 -->
+  <div class="menu-overlay" id="menuOverlay"></div>
+  <nav class="menu-panel">
+    <div class="menu-head">
+      <small>MENU</small>
+      <button class="menu-close" id="menuClose" aria-label="메뉴 닫기">&times;</button>
+    </div>
+    <ul class="menu-list">
+      <li><a href="team.html"><span>01</span>홈</a></li>
+      
+      <li class="has-sub">
+        <button type="button" class="sub-toggle">
+          <span>02</span>학생활동 <i class="arrow">▾</i>
+        </button>
+        <ul class="submenu">
+          <li><a href="award.html">· 수상</a></li>
+          <li><a href="event.html">· 행사</a></li>
+          <li><a href="portfolio.html">· 포트폴리오</a></li>
+        </ul>
+      </li>
+      
+      <li class="has-sub">
+        <button type="button" class="sub-toggle">
+          <span>03</span>학과상징 <i class="arrow">▾</i>
+        </button>
+        <ul class="submenu">
+          <li><a href="symbol.html">· UI</a></li>
+          <li><a href="symbol.html">· 상징물</a></li>
+          <li><a href="symbol.html">· 교가</a></li>
+          <li><a href="symbol.html">· 마스코트</a></li>
+          <li><a href="symbol.html">· 캐릭터</a></li>
+        </ul>
+      </li>
+      
+      <li><a href="professor.html"><span>04</span>교수진 소개</a></li>
+      <li><a href="job.html"><span>05</span>취업현황</a></li>
+    </ul>
+    <div class="menu-foot">광주여자대학교 AI미디어콘텐츠학과</div>
+  </nav>
+
+  <!-- 메인 슬라이드 배너 -->
+  <section class="hero" id="hero">
+    <div class="slides" id="slides"></div>
+    <div class="wrap">
+      <div class="hero-text" id="heroText"></div>
+      <a class="btn" href="#activity">학생활동 보기</a>
+    </div>
+    <button class="hero-arrow prev" id="prevSlide">&#8249;</button>
+    <button class="hero-arrow next" id="nextSlide">&#8250;</button>
+    <div class="hero-dots" id="dots"></div>
+  </section>
+
+  <!-- 학생활동 -->
+  <section id="activity">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="label">STUDENT ACTIVITY</div>
+        <h2>학생활동</h2>
+      </div>
+      <div class="activity-grid" id="activityList"></div>
+    </div>
+  </section>
+
+  <!-- 배너 (학과상징 클릭 시 symbol.html로 이동) -->
+  <section class="intro-banner">
+    <div class="intro-bg" style="background-image: url('images/banner4.jpeg')"></div>
+    
+    <div class="intro-content">
+      <h2>Department of AI Media</h2>
+      <p>미디어와 인공지능의 융합, 새로운 커뮤니케이션의 시작</p>
+      
+      <div class="intro-links">
+        <!-- 학과상징 클릭 시 symbol.html로 이동 -->
+        <a href="symbol.html">
+          <span class="num">01</span>
+          <span class="txt">학과상징</span>
+          <span class="desc">창의적인 아이디어와 첨단 AI 기술을 융합해 새로운 미디어 콘텐츠를 만들어 내는 창조와 혁신을 상징합니다.</span>
+        </a>
+        <a href="professor.html">
+          <span class="num">02</span>
+          <span class="txt">교수진소개</span>
+          <span class="desc">AI와 실감미디어 분야의 전문 교수진이 미래형 테크니컬 아티스트를 양성합니다.</span>
+        </a>
+        <a href="job.html">
+          <span class="num">03</span>
+          <span class="txt">취업현황</span>
+          <span class="desc">광주광역시의 AI·실감미디어 정책과 연계하여 2030년까지 5,000명의 AI 전문인력을 양성하는 첨단 교육과정을 운영합니다.</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 학생활동 팝업 -->
+  <div class="modal" id="modal">
+    <div class="modal-box">
+      <button class="close" aria-label="닫기">&times;</button>
+      <div class="label" id="modalLabel"></div>
+      <h3 id="modalTitle"></h3>
+      <img id="modalImage" src="" alt="">
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="wrap">
+      <strong>광주여자대학교 AI미디어콘텐츠학과</strong><br>
+      광주광역시 광산구 여대길 201 광주여자대학교<br>
+      © 2026 Gwangju Women's University. All Rights Reserved.
+    </div>
+  </footer>
+
+  <script>
+    function closeMenu() { document.body.classList.remove("menu-open"); }
+
+    document.getElementById("menuBtn").addEventListener("click", () => document.body.classList.add("menu-open"));
+    document.getElementById("menuClose").addEventListener("click", closeMenu);
+    document.getElementById("menuOverlay").addEventListener("click", closeMenu);
+    document.addEventListener("keydown", e => { if (e.key === "Escape") closeMenu(); });
+
+    document.querySelectorAll(".has-sub").forEach(li => {
+      const toggle = li.querySelector(".sub-toggle");
+      if (toggle) {
+        toggle.addEventListener("click", () => {
+          li.classList.toggle("open");
+        });
+      }
+    });
+
+    const nowPage = location.pathname.split("/").pop() || "team.html";
+    document.querySelectorAll(".menu-list a").forEach(a => {
+      if (a.getAttribute("href") === nowPage) {
+        a.classList.add("active");
+        if (a.closest(".submenu")) {
+          a.closest(".has-sub").classList.add("open");
+        }
+      }
+    });
+
+    // 이하 hero 슬라이드, activity, modal 스크립트는 기존과 동일
+    const banners = [
+      {
+        img: "images/banner.png",
+        small: "AI MEDIA CONTENTS",
+        title: "AI로 만들고,<br><span>콘텐츠로 연결하다.</span>",
+        desc: "인공지능과 창의적인 미디어 감각으로<br>미래 콘텐츠를 만드는 AI 크리에이터"
+      },
+      {
+        img: "images/banner2.jpg",
+        small: "STUDENT ACTIVITY",
+        title: "수상과 포트폴리오,<br><span>실력으로 증명하다.</span>",
+        desc: "학생들이 직접 만든 작품과<br>다양한 수상 실적을 확인해보세요"
+      },
+      {
+        img: "images/banner3.jpg",
+        small: "FUTURE CREATOR",
+        title: "미래를 만드는<br><span>AI 크리에이터</span>",
+        desc: "생성형 AI부터 영상·디자인까지<br>융합형 인재로 성장합니다"
+      }
+    ];
+
+    const hero = document.getElementById("hero");
+    const slidesEl = document.getElementById("slides");
+    const dotsEl = document.getElementById("dots");
+    const heroText = document.getElementById("heroText");
+    let current = 0;
+    let timer;
+
+    slidesEl.innerHTML = banners.map(b =>
+      `<div class="slide" style="background-image: url('${b.img}')"></div>`
+    ).join("");
+
+    dotsEl.innerHTML = banners.map((_, i) =>
+      `<button aria-label="${i + 1}번째 사진"></button>`
+    ).join("");
+
+    const dots = dotsEl.querySelectorAll("button");
+
+    function updateText(i) {
+      const b = banners[i];
+      heroText.innerHTML = `
+        <small>${b.small}</small>
+        <h1>${b.title}</h1>
+        <p>${b.desc}</p>
+      `;
+    }
+
+    function goTo(i) {
+      current = (i + banners.length) % banners.length;
+      slidesEl.style.transform = `translateX(-${current * 100}%)`;
+      dots.forEach((d, n) => d.classList.toggle("active", n === current));
+      updateText(current);
+    }
+
+    function startAuto() {
+      clearInterval(timer);
+      timer = setInterval(() => goTo(current + 1), 5000);
+    }
+
+    document.getElementById("prevSlide").addEventListener("click", () => { goTo(current - 1); startAuto(); });
+    document.getElementById("nextSlide").addEventListener("click", () => { goTo(current + 1); startAuto(); });
+    dots.forEach((d, i) => d.addEventListener("click", () => { goTo(i); startAuto(); }));
+
+    let startX = null;
+    hero.addEventListener("pointerdown", e => { startX = e.clientX; });
+    hero.addEventListener("pointerup", e => {
+      if (startX === null) return;
+      const diff = e.clientX - startX;
+      if (Math.abs(diff) > 50) {
+        goTo(diff < 0 ? current + 1 : current - 1);
+        startAuto();
+      }
+      startX = null;
+    });
+
+    goTo(0);
+    startAuto();
+
+    const items = [
+      {
+        label: "AWARD",
+        cardTitle: "한국전자통신학회<br>우수논문상 수상",
+        title: "광주여자대학교 AI융합학과·AI미디어콘텐츠학과,<br>한국전자통신학회 가을철학술대회 우수논문상 수상",
+        image: "images/award.jpg",
+        alt: "한국전자통신학회 우수논문상 수상 사진",
+        content: [
+          "광주여자대학교 AI융합학과·AI미디어콘텐츠학과 학부생들이 한국전자통신학회가 주최한 ‘2026년 가을철종합학술대회’에 논문 1편을 투고해 우수논문상에 선정되는 성과를 거두었습니다.",
+          "이번 학술대회는 2026년 10월 30일부터 31일까지 여수 히든베이호텔에서 개최되었으며, AI융합학과와 AI미디어콘텐츠학과 2·3·4학년 학생들이 전공 교과 및 프로젝트 활동을 통해 연구한 결과를 논문으로 작성하여 발표했습니다.",
+          "우수논문상에 선정된 논문은 <strong>「RAG 기반 IT 개인 맞춤형 커리어 로드맵 추천 AI 에이전트 설계」</strong>입니다.",
+          "이번 성과는 생성형 AI, RAG, AI Agent 등 최신 인공지능 기술을 실제 문제 해결에 적용하고 연구 결과를 학술논문으로 발전시켰다는 점에서 의미가 큽니다."
+        ]
+      },
+      {
+        label: "CAREER AWARD",
+        cardTitle: "3UP 직무분석 공모전<br>대상·우수상 수상",
+        title: "광주여자대학교 AI융합학과·AI미디어콘텐츠학과,<br>‘3UP 직무분석 공모전’ 대상·우수상 수상",
+        image: "images/award2.jpg",
+        alt: "3UP 직무분석 공모전 수상 사진",
+        content: [
+          "광주여자대학교 AI융합학과 및 AI미디어콘텐츠학과 재학생들이 교내 ‘3UP 직무분석 공모전’에서 각각 대상과 우수상을 수상하는 성과를 거두었습니다.",
+          "이번 공모전에서 AI융합학과 3학년 학생이 대상, AI미디어콘텐츠학과 2학년 학생이 우수상을 수상하며 전공 기반의 직무분석 역량과 진로 설계 능력을 보여주었습니다.",
+          "‘3UP 직무분석 공모전’은 재학생들이 자신의 진로와 연계된 희망 기업 및 직무를 직접 선정하고, 해당 기업과 직무에 대해 체계적으로 분석하는 프로그램입니다.",
+          "이번 공모전은 2026년 9월 9일부터 10월 14일까지 1~4학년 재학생을 대상으로 진행되었으며, 참가 학생들은 희망 기업과 직무 분석 결과를 다양한 형식의 자료로 제출했습니다.",
+          "학과는 앞으로도 학생들의 전공 역량이 실질적인 취업 경쟁력으로 이어질 수 있도록 진로 탐색과 취업역량강화 프로그램을 지속적으로 지원할 계획입니다."
+        ]
+      },
+      {
+        label: "PROMOTION VIDEO",
+        cardTitle: "AI미디어콘텐츠학과<br>홍보영상 작업",
+        title: "광주여자대학교<br>AI미디어콘텐츠학과 홍보영상",
+        image: "images/promo.jpg",
+        alt: "AI미디어콘텐츠학과 마스코트 이미래",
+        content: [
+          "광주여자대학교 AI미디어콘텐츠학과 홍보영상 작업을 진행하고 있습니다.",
+          "AI미디어콘텐츠학과의 교육과정, 전공 활동, 학생 프로젝트를 효과적으로 소개할 수 있도록 영상 콘텐츠를 기획하고 제작하고 있습니다.",
+          "홍보영상에는 AI미디어콘텐츠학과 마스코트인 <strong>이미래</strong>가 함께하며, 학과의 미래지향적이고 친근한 이미지를 전달할 예정입니다.",
+          "현재 홍보영상은 작업 중이며, 완성 후 학과의 다양한 소식과 함께 공개될 예정입니다."
+        ]
+      }
+    ];
+
+    const list = document.getElementById("activityList");
+    const modal = document.getElementById("modal");
+
+    list.innerHTML = items.map((item, i) => `
+      <button class="card" data-index="${i}">
+        <img src="${item.image}" alt="${item.alt}">
+        <span class="card-text">
+          <small>${item.label}</small>
+          <strong>${item.cardTitle}</strong>
+        </span>
+      </button>
+    `).join("");
+
+    function openModal(i) {
+      const item = items[i];
+      document.getElementById("modalLabel").textContent = item.label;
+      document.getElementById("modalTitle").innerHTML = item.title;
+      document.getElementById("modalImage").src = item.image;
+      document.getElementById("modalImage").alt = item.alt;
+      document.getElementById("modalContent").innerHTML =
+        item.content.map(text => `<p>${text}</p>`).join("");
+
+      modal.classList.add("show");
+      modal.scrollTop = 0;
+      document.body.classList.add("modal-open");
+    }
+
+    function closeModal() {
+      modal.classList.remove("show");
+      document.body.classList.remove("modal-open");
+    }
+
+    document.querySelectorAll(".card").forEach(card => {
+      card.addEventListener("click", () => openModal(card.dataset.index));
+    });
+
+    document.querySelector(".close").addEventListener("click", closeModal);
+    modal.addEventListener("click", e => { if (e.target === modal) closeModal(); });
+
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") {
+        closeModal();
+        closeMenu();
+      }
+    });
+  </script>
+</body>
+</html>
