@@ -4,18 +4,35 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>광주여자대학교 AI미디어콘텐츠학과</title>
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
 
   <style>
-    /* 기존 스타일은 그대로 유지 */
+    :root {
+      --primary: #09265a;
+      --primary-dark: #051329;
+      --accent: #2563eb;
+      --accent-light: #60a5fa;
+      --text-main: #111827;
+      --text-sub: #4b5563;
+      --bg-light: #f8fafc;
+      --border-color: #e5e7eb;
+      --radius-md: 12px;
+      --radius-lg: 18px;
+      --transition: all 0.28s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
 
     body {
       margin: 0;
-      font-family: Arial, "Noto Sans KR", sans-serif;
-      font-size: 17px;
-      color: #182033;
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, Arial, "Noto Sans KR", sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--text-main);
+      background-color: #fff;
       word-break: keep-all;
+      -webkit-font-smoothing: antialiased;
     }
 
     body.menu-open,
@@ -25,17 +42,19 @@
     button { font: inherit; }
 
     .wrap {
-      width: min(1100px, calc(100% - 40px));
+      width: min(1200px, calc(100% - 48px));
       margin: auto;
     }
 
+    /* ================= 헤더 (대학 공식 홈페이지 스타일) ================= */
     header {
       position: sticky;
       top: 0;
-      z-index: 10;
-      height: 72px;
-      background: #fff;
-      border-bottom: 1px solid #e5e8ef;
+      z-index: 50;
+      height: 84px;
+      background: #ffffff;
+      border-bottom: 1px solid var(--border-color);
+      transition: var(--transition);
     }
 
     header .wrap {
@@ -48,52 +67,233 @@
     .logo {
       display: flex;
       align-items: center;
-      gap: 10px;
-      color: #09265a;
-      font-size: 19px;
-      font-weight: bold;
+      gap: 13px;
+      flex-shrink: 0;
     }
 
-    .logo img { width: 48px; height: 48px; object-fit: contain; }
+    .logo img {
+      width: 46px;
+      height: 46px;
+      object-fit: contain;
+    }
 
-    .logo span,
-    .label { color: #2167dc; }
+    .logo-text {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
 
-    .label {
-      font-size: 13px;
-      font-weight: bold;
-      letter-spacing: 1px;
+    .logo-ko {
+      color: var(--primary);
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -0.6px;
+      line-height: 1.2;
+    }
+
+    .logo-ko span {
+      color: var(--accent);
+      margin-left: 3px;
+    }
+
+    .logo-en {
+      margin-top: 3px;
+      color: #6b7280;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.1px;
+      line-height: 1.2;
+    }
+
+    .header-right {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      gap: 36px;
+    }
+
+    .gnb {
+      height: 100%;
+      display: flex;
+      align-items: center;
+    }
+
+    .gnb-list {
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      align-items: center;
+    }
+
+    .gnb-item {
+      position: relative;
+      height: 100%;
+      width: 126px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .gnb-link {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #1f2937;
+      font-size: 16.5px;
+      font-weight: 700;
+      letter-spacing: -0.4px;
+      transition: color 0.2s ease;
+    }
+
+    .gnb-item:hover .gnb-link,
+    .gnb-link.active {
+      color: var(--primary);
+    }
+
+    .gnb-link::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      width: 0;
+      height: 3px;
+      background: var(--primary);
+      transform: translateX(-50%);
+      transition: width 0.25s ease;
+    }
+
+    .gnb-item:hover .gnb-link::after,
+    .gnb-link.active::after {
+      width: 64px;
+    }
+
+    /* 대학 홈페이지 스타일 풀드롭 메가 메뉴 패널 */
+    .mega-drop {
+      position: absolute;
+      top: 84px;
+      left: 0;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.98);
+      border-bottom: 1px solid var(--border-color);
+      box-shadow: 0 18px 32px rgba(9, 38, 90, 0.07);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-6px);
+      pointer-events: none;
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    header:hover .mega-drop,
+    .gnb:focus-within ~ .mega-drop {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .mega-inner {
+      width: min(1200px, calc(100% - 48px));
+      margin: auto;
+      display: flex;
+      justify-content: flex-end;
+      padding: 22px 62px 28px 0;
+    }
+
+    .mega-col {
+      width: 126px;
+      margin: 0;
+      padding: 0 8px;
+      list-style: none;
+      text-align: center;
+      border-left: 1px solid #f1f5f9;
+    }
+
+    .mega-col:last-child {
+      border-right: 1px solid #f1f5f9;
+    }
+
+    .mega-col li + li {
+      margin-top: 6px;
+    }
+
+    .mega-col a {
+      display: block;
+      padding: 6px 4px;
+      color: var(--text-sub);
+      font-size: 14px;
+      font-weight: 500;
+      border-radius: 6px;
+      transition: all 0.2s ease;
+    }
+
+    .mega-col a:hover,
+    .mega-col a.active {
+      color: var(--accent);
+      font-weight: 700;
+      background: #f0f7ff;
     }
 
     .menu-btn {
+      width: 40px;
+      height: 40px;
+      padding: 0;
       display: flex;
       align-items: center;
-      gap: 10px;
-      padding: 9px 14px;
-      color: #09265a;
-      font-size: 14px;
-      font-weight: bold;
-      letter-spacing: 1px;
+      justify-content: center;
+      color: var(--primary);
       cursor: pointer;
-      border: 1px solid #d9dfeb;
-      border-radius: 6px;
-      background: #fff;
-      transition: .2s;
+      border: 0;
+      border-radius: 8px;
+      background: transparent;
+      transition: background 0.2s ease;
+      flex-shrink: 0;
     }
 
-    .menu-btn:hover { color: #2167dc; border-color: #2167dc; }
+    .menu-btn:hover {
+      background: #f1f5f9;
+    }
 
-    .burger { display: flex; flex-direction: column; gap: 4px; width: 18px; }
-    .burger i { display: block; height: 2px; border-radius: 2px; background: currentColor; }
+    .burger {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      width: 22px;
+      height: 16px;
+    }
 
+    .burger i {
+      display: block;
+      width: 100%;
+      height: 2px;
+      border-radius: 2px;
+      background: currentColor;
+      transition: var(--transition);
+    }
+
+    .burger i:nth-child(2) {
+      width: 75%;
+      margin-left: auto;
+    }
+
+    .menu-btn:hover .burger i:nth-child(2) {
+      width: 100%;
+    }
+
+    /* ================= 슬라이드 전체메뉴 패널 ================= */
     .menu-overlay {
       position: fixed;
       inset: 0;
       z-index: 199;
-      background: rgba(6, 22, 48, .5);
+      background: rgba(5, 19, 41, 0.6);
+      backdrop-filter: blur(4px);
       opacity: 0;
       visibility: hidden;
-      transition: .3s;
+      transition: 0.35s ease;
     }
 
     .menu-panel {
@@ -101,15 +301,16 @@
       top: 0;
       right: 0;
       z-index: 200;
-      width: 50%;
+      width: min(440px, 88vw);
       height: 100%;
-      padding: 0 50px;
+      padding: 0 44px;
       display: flex;
       flex-direction: column;
       color: #fff;
-      background: #061630;
+      background: linear-gradient(160deg, #071938 0%, #040e21 100%);
+      box-shadow: -10px 0 40px rgba(0, 0, 0, 0.3);
       transform: translateX(100%);
-      transition: transform .4s ease;
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
       overflow-y: auto;
     }
 
@@ -117,30 +318,46 @@
     body.menu-open .menu-panel { transform: none; }
 
     .menu-head {
-      height: 72px;
+      height: 84px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      border-bottom: 1px solid rgba(255, 255, 255, .15);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
     }
 
     .menu-head small {
-      color: #8ec8ff;
-      font-size: 13px;
-      font-weight: bold;
+      color: var(--accent-light);
+      font-size: 12px;
+      font-weight: 700;
       letter-spacing: 2px;
     }
 
     .menu-close {
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       color: #fff;
-      font-size: 36px;
+      font-size: 28px;
       line-height: 1;
       cursor: pointer;
       border: 0;
-      background: none;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+      transition: var(--transition);
     }
 
-    .menu-list { margin: auto 0; padding: 0; list-style: none; }
+    .menu-close:hover {
+      background: rgba(255, 255, 255, 0.2);
+      transform: rotate(90deg);
+    }
+
+    .menu-list {
+      margin: auto 0;
+      padding: 20px 0;
+      list-style: none;
+    }
 
     .menu-list > li > a,
     .menu-list > li > .sub-toggle {
@@ -148,22 +365,23 @@
       display: flex;
       align-items: center;
       gap: 16px;
-      padding: 20px 0;
-      color: #fff;
-      font-size: 22px;
-      font-weight: bold;
+      padding: 18px 0;
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 20px;
+      font-weight: 700;
       text-align: left;
       cursor: pointer;
       border: 0;
-      border-bottom: 1px solid rgba(255,255,255,.12);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
       background: none;
-      transition: .25s;
+      transition: var(--transition);
     }
 
     .menu-list a span,
     .menu-list .sub-toggle span {
-      color: #8ec8ff;
-      font-size: 13px;
+      color: var(--accent-light);
+      font-size: 12px;
+      font-weight: 700;
       letter-spacing: 1px;
     }
 
@@ -171,14 +389,16 @@
     .menu-list > li > a.active,
     .menu-list > li > .sub-toggle:hover,
     .menu-list > li.open > .sub-toggle {
-      color: #86cbff;
+      color: #fff;
+      padding-left: 8px;
     }
 
     .arrow {
       margin-left: auto;
-      font-size: 15px;
+      font-size: 14px;
       font-style: normal;
-      transition: transform .3s ease;
+      color: var(--accent-light);
+      transition: transform 0.3s ease;
     }
 
     .menu-list > li.open .arrow {
@@ -187,180 +407,269 @@
 
     .submenu {
       margin: 0;
-      padding: 0 0 0 38px;
+      padding: 0 0 0 34px;
       list-style: none;
       max-height: 0;
       overflow: hidden;
-      transition: max-height .35s ease, padding .35s ease;
+      transition: max-height 0.35s ease, padding 0.35s ease;
     }
 
     .menu-list > li.open .submenu {
       max-height: 300px;
-      padding: 14px 0 16px 38px;
-      border-bottom: 1px solid rgba(255,255,255,.12);
+      padding: 12px 0 16px 34px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
 
     .submenu a {
       display: block;
-      padding: 8px 0;
-      color: #b9cdf0;
-      font-size: 16px;
-      font-weight: bold;
-      transition: .2s;
+      padding: 7px 0;
+      color: #94a3b8;
+      font-size: 15px;
+      font-weight: 500;
+      transition: var(--transition);
     }
 
     .submenu a:hover,
     .submenu a.active {
-      color: #86cbff;
+      color: var(--accent-light);
+      transform: translateX(4px);
     }
 
-    .menu-foot { padding: 26px 0; color: #8a9ab8; font-size: 13px; }
-
-    section {
-      padding: 80px 0;
-      scroll-margin-top: 72px;
+    .menu-foot {
+      padding: 24px 0;
+      color: #64748b;
+      font-size: 13px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
     }
 
-    .section-head {
-      margin-bottom: 30px;
-      padding-bottom: 18px;
-      border-bottom: 2px solid #09265a;
-    }
-
-    h2 { margin: 8px 0 0; color: #09265a; font-size: 31px; }
-
+    /* ================= 메인 히어로 배너 슬라이더 ================= */
     .hero {
       position: relative;
-      min-height: 560px;
-      display: flex;
-      align-items: center;
+      height: 540px;
       overflow: hidden;
       color: #fff;
-      background: #061630;
-      touch-action: pan-y;
-      user-select: none;
+      background: #051329;
     }
 
     .slides {
-      position: absolute;
-      inset: 0;
       display: flex;
-      transition: transform .6s ease;
+      height: 100%;
+      transition: transform 0.65s cubic-bezier(0.25, 1, 0.5, 1);
     }
 
     .slide {
+      position: relative;
       flex: 0 0 100%;
-      height: 100%;
-      background-size: cover;
-      background-position: center;
-      background-repeat: no-repeat;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
     }
 
-    .hero::after {
+    .slide img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.04);
+      transition: transform 6s ease;
+    }
+
+    .slide.active img {
+      transform: scale(1);
+    }
+
+    .slide::after {
       content: "";
       position: absolute;
       inset: 0;
-      z-index: 1;
-      background: rgba(6, 22, 48, .55);
-      pointer-events: none;
+      background: linear-gradient(95deg, rgba(5, 19, 41, 0.88) 0%, rgba(9, 38, 90, 0.55) 55%, rgba(5, 19, 41, 0.25) 100%);
     }
 
-    .hero .wrap { position: relative; z-index: 2; }
+    .slide-text {
+      position: relative;
+      z-index: 1;
+      width: min(1200px, calc(100% - 48px));
+      margin: auto;
+    }
 
-    .hero-arrow {
+    .slide-text small {
+      display: inline-block;
+      padding: 5px 13px;
+      margin-bottom: 14px;
+      color: #93c5fd;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      background: rgba(37, 99, 235, 0.28);
+      border: 1px solid rgba(147, 197, 253, 0.35);
+      border-radius: 999px;
+      backdrop-filter: blur(4px);
+    }
+
+    .slide-text h1 {
+      margin: 0 0 14px;
+      font-size: clamp(32px, 4.6vw, 52px);
+      font-weight: 800;
+      line-height: 1.22;
+      letter-spacing: -1.4px;
+      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
+    }
+
+    .slide-text p {
+      max-width: 560px;
+      margin: 0;
+      color: #e2e8f0;
+      font-size: 17px;
+      font-weight: 400;
+      line-height: 1.65;
+    }
+
+    .slide-btn {
       position: absolute;
       top: 50%;
-      z-index: 3;
+      z-index: 2;
       width: 48px;
       height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       color: #fff;
-      font-size: 26px;
+      font-size: 24px;
       cursor: pointer;
-      border: 0;
+      border: 1px solid rgba(255, 255, 255, 0.25);
       border-radius: 50%;
-      background: rgba(255, 255, 255, .18);
+      background: rgba(5, 19, 41, 0.45);
+      backdrop-filter: blur(6px);
       transform: translateY(-50%);
-      transition: .2s;
+      transition: var(--transition);
     }
 
-    .hero-arrow:hover { background: rgba(255, 255, 255, .35); }
-    .hero-arrow.prev { left: 20px; }
-    .hero-arrow.next { right: 20px; }
+    .slide-btn:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
 
-    .hero-dots {
+    .prev { left: 24px; }
+    .next { right: 24px; }
+
+    .dots {
       position: absolute;
-      bottom: 28px;
+      bottom: 24px;
       left: 50%;
-      z-index: 3;
+      z-index: 2;
       display: flex;
-      gap: 8px;
+      gap: 10px;
       transform: translateX(-50%);
     }
 
-    .hero-dots button {
+    .dots button {
       width: 10px;
       height: 10px;
       padding: 0;
       cursor: pointer;
       border: 0;
-      border-radius: 10px;
-      background: rgba(255, 255, 255, .45);
-      transition: .3s;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.4);
+      transition: all 0.3s ease;
     }
 
-    .hero-dots button.active { width: 28px; background: #fff; }
-
-    .hero-text {
-      position: relative;
-      z-index: 2;
-    }
-
-    .hero small { color: #8ec8ff; font-size: 14px; font-weight: bold; letter-spacing: 2px; }
-
-    .hero h1 {
-      margin: 15px 0;
-      font-size: clamp(39px, 6vw, 67px);
-      line-height: 1.2;
-      letter-spacing: -3px;
-    }
-
-    .hero h1 span { color: #86cbff; }
-    .hero p { color: #d7e5ff; line-height: 1.8; }
-
-    .btn {
-      display: inline-block;
-      margin-top: 20px;
-      padding: 13px 20px;
-      color: #09265a;
-      font-size: 15px;
-      font-weight: bold;
+    .dots button.active {
+      width: 28px;
       background: #fff;
-      border-radius: 5px;
     }
 
-    .activity-grid {
+    /* ================= 학생활동 섹션 ================= */
+    .activity-section {
+      padding: 88px 0 92px;
+      background: var(--bg-light);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 36px;
+    }
+
+    .label {
+      display: inline-block;
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    h2 {
+      margin: 6px 0 0;
+      color: var(--primary);
+      font-size: 34px;
+      font-weight: 800;
+      letter-spacing: -0.8px;
+    }
+
+    /* 학생활동 보러가기 버튼 */
+    .more-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 11px 22px;
+      color: var(--primary);
+      font-size: 14.5px;
+      font-weight: 700;
+      border: 1px solid var(--border-color);
+      border-radius: 999px;
+      background: #fff;
+      box-shadow: 0 4px 12px rgba(9, 38, 90, 0.05);
+      transition: var(--transition);
+    }
+
+    .more-link:hover {
+      color: #fff;
+      background: var(--primary);
+      border-color: var(--primary);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(9, 38, 90, 0.14);
+    }
+
+    .more-link span {
+      transition: transform 0.25s ease;
+    }
+
+    .more-link:hover span {
+      transform: translateX(4px);
+    }
+
+    .grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
+      gap: 24px;
     }
 
     .card {
       position: relative;
-      height: 270px;
-      padding: 22px;
+      height: 320px;
+      padding: 28px;
       overflow: hidden;
       display: flex;
-      align-items: flex-end;
+      flex-direction: column;
+      justify-content: flex-end;
       color: #fff;
       text-align: left;
       cursor: pointer;
       border: 0;
-      border-radius: 10px;
-      background: #09265a;
-      transition: .25s;
+      border-radius: var(--radius-lg);
+      background: var(--primary);
+      box-shadow: 0 10px 25px rgba(9, 38, 90, 0.08);
+      transition: var(--transition);
     }
 
-    .card:hover { transform: translateY(-6px); box-shadow: 0 14px 25px #09265a44; }
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 35px rgba(9, 38, 90, 0.18);
+    }
 
     .card img {
       position: absolute;
@@ -368,191 +677,418 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      transition: .35s;
+      transition: transform 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
     }
 
-    .card:hover img { transform: scale(1.07); }
+    .card:hover img {
+      transform: scale(1.08);
+    }
 
     .card::after {
       content: "";
       position: absolute;
       inset: 0;
-      background: linear-gradient(to top, rgba(4, 18, 48, .92), rgba(4, 18, 48, .05));
+      background: linear-gradient(to top, rgba(5, 19, 41, 0.94) 0%, rgba(5, 19, 41, 0.45) 55%, rgba(5, 19, 41, 0.05) 100%);
     }
 
-    .card-text { position: relative; z-index: 1; }
+    .card-text {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+    }
 
     .card small {
-      display: block;
-      margin-bottom: 7px;
-      color: #a9d8ff;
-      font-size: 12px;
+      display: inline-block;
+      padding: 4px 10px;
+      margin-bottom: 12px;
+      color: #93c5fd;
+      font-size: 11px;
+      font-weight: 700;
       letter-spacing: 1px;
+      background: rgba(37, 99, 235, 0.35);
+      border: 1px solid rgba(147, 197, 253, 0.3);
+      border-radius: 6px;
+      backdrop-filter: blur(4px);
     }
 
-    .card strong { font-size: 19px; line-height: 1.45; }
+    .card strong {
+      display: block;
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.4;
+      letter-spacing: -0.3px;
+    }
 
+    /* ================= 학과 주요 안내 3단 배너 띠 (원래 길이 · 상단 문구 제거) ================= */
+    .quick-banner {
+      position: relative;
+      padding: 84px 0 92px;
+      color: #ffffff;
+      background: #0a1426;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+    }
+
+    .quick-banner-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 48%;
+      filter: brightness(0.72) contrast(1.06) saturate(0.68);
+      transform: scale(1.02);
+      pointer-events: none;
+    }
+
+    .quick-banner::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background-color: rgba(30, 58, 138, 0.16);
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+      background-size: 42px 42px;
+      pointer-events: none;
+    }
+
+    .quick-banner::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background:
+        radial-gradient(circle at 85% 20%, rgba(96, 165, 250, 0.16) 0%, transparent 55%),
+        linear-gradient(125deg, rgba(7, 17, 36, 0.84) 0%, rgba(12, 30, 64, 0.72) 55%, rgba(15, 39, 82, 0.62) 100%);
+      pointer-events: none;
+    }
+
+    .quick-banner .wrap {
+      position: relative;
+      z-index: 2;
+    }
+
+    .banner-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .banner-box {
+      position: relative;
+      min-height: 270px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 36px 32px;
+      color: #ffffff;
+      background: rgba(10, 22, 46, 0.58);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: var(--radius-lg);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 14px 32px rgba(4, 14, 33, 0.28);
+      transition: var(--transition);
+      overflow: hidden;
+    }
+
+    .banner-box::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: linear-gradient(90deg, #3b82f6, #93c5fd);
+      opacity: 0.45;
+      transition: opacity 0.25s ease;
+    }
+
+    .banner-box::after {
+      content: attr(data-num);
+      position: absolute;
+      right: 22px;
+      bottom: 12px;
+      font-size: 74px;
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: -2px;
+      color: rgba(255, 255, 255, 0.045);
+      pointer-events: none;
+      transition: var(--transition);
+    }
+
+    .banner-box:hover {
+      transform: translateY(-7px);
+      background: rgba(15, 34, 70, 0.74);
+      border-color: rgba(147, 197, 253, 0.55);
+      box-shadow: 0 22px 42px rgba(4, 14, 33, 0.42);
+    }
+
+    .banner-box:hover::before {
+      opacity: 1;
+    }
+
+    .banner-box:hover::after {
+      color: rgba(96, 165, 250, 0.12);
+      transform: translateY(-4px);
+    }
+
+    .box-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 24px;
+    }
+
+    .box-icon {
+      width: 48px;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #bfdbfe;
+      background: rgba(37, 99, 235, 0.26);
+      border: 1px solid rgba(191, 219, 254, 0.28);
+      border-radius: 13px;
+      transition: var(--transition);
+    }
+
+    .banner-box:hover .box-icon {
+      color: #ffffff;
+      background: var(--accent);
+      border-color: var(--accent-light);
+    }
+
+    .box-tag {
+      padding: 5px 12px;
+      color: #bfdbfe;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 999px;
+    }
+
+    .banner-box h3 {
+      margin: 0 0 12px;
+      color: #ffffff;
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+    }
+
+    .banner-box p {
+      margin: 0 0 26px;
+      color: #e2e8f0;
+      font-size: 15px;
+      line-height: 1.68;
+    }
+
+    .box-link {
+      position: relative;
+      z-index: 1;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: #93c5fd;
+      font-size: 14.5px;
+      font-weight: 700;
+      transition: var(--transition);
+    }
+
+    .box-link i {
+      width: 24px;
+      height: 24px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-style: normal;
+      font-size: 13px;
+      border-radius: 50%;
+      background: rgba(147, 197, 253, 0.16);
+      transition: var(--transition);
+    }
+
+    .banner-box:hover .box-link {
+      color: #ffffff;
+    }
+
+    .banner-box:hover .box-link i {
+      background: var(--accent);
+      transform: translateX(5px);
+    }
+
+    /* ================= 팝업 모달 ================= */
     .modal {
       display: none;
       position: fixed;
       inset: 0;
       z-index: 100;
-      padding: 25px 15px;
+      padding: 32px 16px;
       overflow-y: auto;
-      background: #061630bb;
+      background: rgba(5, 19, 41, 0.75);
+      backdrop-filter: blur(6px);
     }
 
     .modal.show { display: block; }
 
+    @keyframes modalPop {
+      from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
     .modal-box {
       position: relative;
-      width: min(880px, 100%);
+      width: min(820px, 100%);
       margin: 20px auto;
       padding: 48px;
       background: #fff;
-      border-radius: 12px;
+      border-radius: var(--radius-lg);
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.35);
+      animation: modalPop 0.3s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     .close {
       position: absolute;
-      top: 13px;
-      right: 18px;
-      color: #09265a;
-      font-size: 33px;
+      top: 20px;
+      right: 22px;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-sub);
+      font-size: 28px;
       cursor: pointer;
       border: 0;
-      background: none;
+      border-radius: 50%;
+      background: var(--bg-light);
+      transition: var(--transition);
+    }
+
+    .close:hover {
+      color: var(--primary);
+      background: #e2e8f0;
     }
 
     .modal-box h3 {
       margin: 10px 0 28px;
-      color: #09265a;
-      font-size: clamp(25px, 4vw, 37px);
+      color: var(--primary);
+      font-size: clamp(22px, 3.5vw, 30px);
+      font-weight: 800;
       line-height: 1.4;
+      letter-spacing: -0.5px;
     }
 
-    .modal-box img { display: block; width: 100%; margin-bottom: 25px; border-radius: 8px; }
-    .modal-box p { color: #455166; line-height: 1.9; }
+    .modal-box img {
+      display: block;
+      width: 100%;
+      margin-bottom: 28px;
+      border-radius: var(--radius-md);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+    }
 
-    .intro-banner {
-      position: relative;
-      height: 520px;
+    .modal-box p {
+      margin: 0 0 16px;
+      color: var(--text-sub);
+      font-size: 16px;
+      line-height: 1.85;
+    }
+
+    .modal-box strong {
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    /* ================= 푸터 (학교 로고 + 정보) ================= */
+    footer {
+      padding: 48px 0;
+      color: #94a3b8;
+      font-size: 14px;
+      line-height: 1.85;
+      background: var(--primary-dark);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .footer-inner {
       display: flex;
       align-items: center;
-      justify-content: center;
+      gap: 28px;
+    }
+
+    .footer-logo {
+      height: 54px;
+      width: auto;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+
+    .footer-info strong {
+      display: inline-block;
+      margin-bottom: 4px;
       color: #fff;
-      overflow: hidden;
-    }
-
-    .intro-bg {
-      position: absolute;
-      inset: 0;
-      background-size: cover;
-      background-position: center;
-      background-repeat: no-repeat;
-      filter: brightness(0.55);
-    }
-
-    .intro-banner::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: rgba(6, 22, 48, 0.45);
-    }
-
-    .intro-content {
-      position: relative;
-      z-index: 2;
-      width: 100%;
-      max-width: 1100px;
-      padding: 0 20px;
-    }
-
-    .intro-content h2 {
-      font-size: 42px;
-      font-weight: bold;
-      margin: 0 0 8px;
-      color: #fff;
-      text-align: center;
-      letter-spacing: -1px;
-    }
-
-    .intro-content p {
       font-size: 17px;
-      color: #d7e5ff;
-      text-align: center;
-      margin: 0 0 50px;
+      font-weight: 700;
     }
 
-    .intro-links {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      width: 100%;
+    /* ================= 반응형 미디어 쿼리 ================= */
+    @media (max-width: 1060px) {
+      .gnb,
+      .mega-drop { display: none !important; }
     }
 
-    .intro-links a {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      width: 32%;
-      color: #fff;
-      text-decoration: none;
-      transition: all 0.25s ease;
-      cursor: pointer;
-      padding: 20px 15px;
+    @media (max-width: 960px) {
+      .grid { grid-template-columns: repeat(2, 1fr); }
+      .banner-grid { grid-template-columns: 1fr; gap: 18px; }
+      .banner-box { min-height: auto; }
     }
 
-    .intro-links a:hover {
-      background: rgba(255,255,255,0.08);
-      transform: translateY(-4px);
-    }
+    @media (max-width: 680px) {
+      .wrap { width: calc(100% - 32px); }
+      header { height: 72px; }
+      .logo { gap: 9px; }
+      .logo img { width: 38px; height: 38px; }
+      .logo-ko { font-size: 16px; }
+      .logo-en { font-size: 9.5px; }
+      .menu-panel { padding: 0 28px; }
 
-    .intro-links .num {
-      font-size: 72px;
-      font-weight: bold;
-      line-height: 1;
-      margin-bottom: 12px;
-      color: rgba(255,255,255,0.85);
-    }
+      .hero { height: 420px; }
+      .slide-btn { width: 38px; height: 38px; font-size: 20px; }
+      .prev { left: 12px; }
+      .next { right: 12px; }
 
-    .intro-links .txt {
-      font-size: 22px;
-      font-weight: bold;
-      margin-bottom: 10px;
-    }
+      .activity-section { padding: 60px 0 72px; }
+      h2 { font-size: 28px; }
+      .section-head {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+      }
 
-    .intro-links .desc {
-      font-size: 15px;
-      color: #b9cdf0;
-      line-height: 1.6;
-      display: none;
-    }
+      .grid { grid-template-columns: 1fr; gap: 18px; }
+      .card { height: 260px; padding: 22px; }
 
-    .intro-links a:hover .desc {
-      display: block;
-    }
+      .quick-banner { padding: 56px 0 64px; }
+      .banner-box { padding: 26px 22px; }
 
-    footer {
-      padding: 38px 0;
-      color: #b9c2d2;
-      font-size: 14px;
-      line-height: 1.9;
-      background: #08152d;
-    }
+      .modal-box { padding: 36px 22px; }
 
-    footer strong { color: #fff; font-size: 18px; }
-
-    @media (max-width: 900px) {
-      .menu-panel { width: 70%; }
-      .intro-links { flex-direction: column; gap: 30px; }
-      .intro-links a { width: 100%; }
-    }
-
-    @media (max-width: 650px) {
-      .intro-banner { height: 420px; }
-      .intro-content h2 { font-size: 32px; }
-      .intro-links .num { font-size: 48px; }
+      .footer-inner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+      }
+      .footer-logo { height: 46px; }
     }
   </style>
 </head>
@@ -563,24 +1099,68 @@
     <div class="wrap">
       <a class="logo" href="team.html">
         <img src="images/log.png" alt="광주여자대학교 로고">
-        <span>광주여자대학교 <span>AI미디어콘텐츠학과</span></span>
+        <div class="logo-text">
+          <div class="logo-ko">광주여자대학교 <span>AI미디어콘텐츠학과</span></div>
+          <div class="logo-en">Gwangju Women's University · Dept. of AI Media Contents</div>
+        </div>
       </a>
-      <button class="menu-btn" id="menuBtn" aria-label="메뉴 열기">
-        MENU <span class="burger"><i></i><i></i><i></i></span>
-      </button>
+
+      <div class="header-right">
+        <nav class="gnb" aria-label="주요 메뉴">
+          <ul class="gnb-list">
+            <li class="gnb-item"><a class="gnb-link active" href="team.html">홈</a></li>
+            <li class="gnb-item"><a class="gnb-link" href="award.html">학생활동</a></li>
+            <li class="gnb-item"><a class="gnb-link" href="symbol.html">학과상징</a></li>
+            <li class="gnb-item"><a class="gnb-link" href="professor.html">교수진 소개</a></li>
+            <li class="gnb-item"><a class="gnb-link" href="job.html">취업현황</a></li>
+          </ul>
+        </nav>
+
+        <button class="menu-btn" id="menuBtn" aria-label="전체메뉴 열기" title="전체메뉴">
+          <span class="burger"><i></i><i></i><i></i></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 대학 홈페이지형 전체 드롭다운 서브메뉴 -->
+    <div class="mega-drop">
+      <div class="mega-inner">
+        <ul class="mega-col">
+          <li><a href="team.html" class="active">학과 홈</a></li>
+        </ul>
+        <ul class="mega-col">
+          <li><a href="award.html">수상</a></li>
+          <li><a href="event.html">행사</a></li>
+          <li><a href="portfolio.html">포트폴리오</a></li>
+        </ul>
+        <ul class="mega-col">
+          <li><a href="symbol.html">UI</a></li>
+          <li><a href="symbol.html">마스코트</a></li>
+          <li><a href="symbol.html">캐릭터</a></li>
+        </ul>
+        <ul class="mega-col">
+          <li><a href="professor.html">교수진 소개</a></li>
+        </ul>
+        <ul class="mega-col">
+          <li><a href="job.html#graduates">졸업생 현황</a></li>
+          <li><a href="job.html#expected">예상 취업률</a></li>
+          <li><a href="job.html#mou">산학협력(MOU)</a></li>
+          <li><a href="job.html#industry">지역산업 연계</a></li>
+        </ul>
+      </div>
     </div>
   </header>
 
-  <!-- 메뉴 패널 -->
+  <!-- 전체메뉴 슬라이드 패널 -->
   <div class="menu-overlay" id="menuOverlay"></div>
   <nav class="menu-panel">
     <div class="menu-head">
-      <small>MENU</small>
+      <small>SITE MAP</small>
       <button class="menu-close" id="menuClose" aria-label="메뉴 닫기">&times;</button>
     </div>
     <ul class="menu-list">
-      <li><a href="team.html"><span>01</span>홈</a></li>
-      
+      <li><a href="team.html" class="active"><span>01</span>홈</a></li>
+
       <li class="has-sub">
         <button type="button" class="sub-toggle">
           <span>02</span>학생활동 <i class="arrow">▾</i>
@@ -591,79 +1171,168 @@
           <li><a href="portfolio.html">· 포트폴리오</a></li>
         </ul>
       </li>
-      
+
       <li class="has-sub">
         <button type="button" class="sub-toggle">
           <span>03</span>학과상징 <i class="arrow">▾</i>
         </button>
         <ul class="submenu">
           <li><a href="symbol.html">· UI</a></li>
-          <li><a href="symbol.html">· 상징물</a></li>
-          <li><a href="symbol.html">· 교가</a></li>
           <li><a href="symbol.html">· 마스코트</a></li>
           <li><a href="symbol.html">· 캐릭터</a></li>
         </ul>
       </li>
-      
+
       <li><a href="professor.html"><span>04</span>교수진 소개</a></li>
-      <li><a href="job.html"><span>05</span>취업현황</a></li>
+
+      <li class="has-sub">
+        <button type="button" class="sub-toggle">
+          <span>05</span>취업현황 <i class="arrow">▾</i>
+        </button>
+        <ul class="submenu">
+          <li><a href="job.html#graduates">· 졸업생 현황</a></li>
+          <li><a href="job.html#expected">· 예상 취업률</a></li>
+          <li><a href="job.html#mou">· 산학협력(MOU)</a></li>
+          <li><a href="job.html#industry">· 지역산업 연계</a></li>
+        </ul>
+      </li>
     </ul>
     <div class="menu-foot">광주여자대학교 AI미디어콘텐츠학과</div>
   </nav>
 
-  <!-- 메인 슬라이드 배너 -->
-  <section class="hero" id="hero">
-    <div class="slides" id="slides"></div>
-    <div class="wrap">
-      <div class="hero-text" id="heroText"></div>
-      <a class="btn" href="#activity">학생활동 보기</a>
+  <!-- 메인 히어로 배너 슬라이더 -->
+  <div class="hero">
+    <div class="slides" id="slides">
+      <div class="slide active">
+        <img src="images/banner.png" alt="광주여자대학교 AI미디어콘텐츠학과 메인 배너 1">
+        <div class="slide-text">
+          <small>GWANGJU WOMEN'S UNIVERSITY</small>
+          <h1>AI미디어콘텐츠학과</h1>
+          <p>인공지능 기술과 창의적인 미디어 감각을 결합한 미래형 융합 콘텐츠 인재를 양성합니다.</p>
+        </div>
+      </div>
+      <div class="slide">
+        <img src="images/banner2.jpg" alt="광주여자대학교 AI미디어콘텐츠학과 메인 배너 2">
+        <div class="slide-text">
+          <small>CREATIVE &amp; AI CONVERGENCE</small>
+          <h1>실무 중심 교육과<br>창작 프로젝트</h1>
+          <p>생성형 AI, 영상·디자인, 인터랙티브 미디어까지 현장에 강한 실전 역량을 키웁니다.</p>
+        </div>
+      </div>
+      <div class="slide">
+        <img src="images/banner3.jpg" alt="광주여자대학교 AI미디어콘텐츠학과 메인 배너 3">
+        <div class="slide-text">
+          <small>STUDENT ACHIEVEMENT</small>
+          <h1>도전하고 성장하는<br>학생 활동</h1>
+          <p>학술대회 수상, 현장 특강, 산학연계 포트폴리오로 내일의 경쟁력을 만들어 갑니다.</p>
+        </div>
+      </div>
     </div>
-    <button class="hero-arrow prev" id="prevSlide">&#8249;</button>
-    <button class="hero-arrow next" id="nextSlide">&#8250;</button>
-    <div class="hero-dots" id="dots"></div>
-  </section>
+    <button class="slide-btn prev" id="prevBtn" aria-label="이전 배너">‹</button>
+    <button class="slide-btn next" id="nextBtn" aria-label="다음 배너">›</button>
+    <div class="dots" id="dots"></div>
+  </div>
 
-  <!-- 학생활동 -->
-  <section id="activity">
+  <!-- 학생활동 섹션 -->
+  <section class="activity-section">
     <div class="wrap">
       <div class="section-head">
-        <div class="label">STUDENT ACTIVITY</div>
-        <h2>학생활동</h2>
+        <div>
+          <div class="label">STUDENT ACTIVITY</div>
+          <h2>학생활동</h2>
+        </div>
+        <a class="more-link" href="award.html">학생활동 보러가기 <span>→</span></a>
       </div>
-      <div class="activity-grid" id="activityList"></div>
+
+      <div class="grid">
+        <button class="card" data-index="0">
+          <img src="images/award.jpg" alt="한국전자통신학회 우수논문상 수상">
+          <span class="card-text">
+            <small>AWARD</small>
+            <strong>한국전자통신학회<br>우수논문상 수상</strong>
+          </span>
+        </button>
+
+        <button class="card" data-index="1">
+          <img src="images/event1.jpg" alt="AI콘텐츠제작 직무코칭 및 멘토링 특강">
+          <span class="card-text">
+            <small>EVENT</small>
+            <strong>AI콘텐츠제작 직무코칭<br>및 멘토링 특강</strong>
+          </span>
+        </button>
+
+        <button class="card" data-index="2">
+          <img src="images/promo.jpg" alt="AI미디어콘텐츠학과 홍보영상 작업">
+          <span class="card-text">
+            <small>PORTFOLIO</small>
+            <strong>AI미디어콘텐츠학과<br>홍보영상 작업</strong>
+          </span>
+        </button>
+      </div>
     </div>
   </section>
 
-  <!-- 배너 (학과상징 클릭 시 symbol.html로 이동) -->
-  <section class="intro-banner">
-    <div class="intro-bg" style="background-image: url('images/banner4.jpeg')"></div>
-    
-    <div class="intro-content">
-      <h2>Department of AI Media</h2>
-      <p>미디어와 인공지능의 융합, 새로운 커뮤니케이션의 시작</p>
-      
-      <div class="intro-links">
-        <!-- 학과상징 클릭 시 symbol.html로 이동 -->
-        <a href="symbol.html">
-          <span class="num">01</span>
-          <span class="txt">학과상징</span>
-          <span class="desc">창의적인 아이디어와 첨단 AI 기술을 융합해 새로운 미디어 콘텐츠를 만들어 내는 창조와 혁신을 상징합니다.</span>
+  <!-- 학과 주요 안내 3단 배너 띠 -->
+  <section class="quick-banner" aria-label="학과 주요 안내">
+    <img class="quick-banner-bg" src="images/banner4.jpeg" alt="AI미디어콘텐츠학과 실습실 전경">
+    <div class="wrap">
+      <div class="banner-grid">
+        <a class="banner-box" href="symbol.html" data-num="01">
+          <div>
+            <div class="box-top">
+              <div class="box-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                </svg>
+              </div>
+              <span class="box-tag">IDENTITY</span>
+            </div>
+            <h3>학과상징</h3>
+            <p>AI미디어콘텐츠학과의 정체성과 비전을 담은 공식 UI, 마스코트와 대표 캐릭터를 소개합니다.</p>
+          </div>
+          <span class="box-link">학과상징 바로가기 <i>→</i></span>
         </a>
-        <a href="professor.html">
-          <span class="num">02</span>
-          <span class="txt">교수진소개</span>
-          <span class="desc">AI와 실감미디어 분야의 전문 교수진이 미래형 테크니컬 아티스트를 양성합니다.</span>
+
+        <a class="banner-box" href="professor.html" data-num="02">
+          <div>
+            <div class="box-top">
+              <div class="box-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="9" cy="7" r="4"></circle>
+                  <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                </svg>
+              </div>
+              <span class="box-tag">FACULTY</span>
+            </div>
+            <h3>교수소개</h3>
+            <p>인공지능과 실감 미디어 융합 교육을 이끄는 전임 교수진의 전공 및 연구실을 안내합니다.</p>
+          </div>
+          <span class="box-link">교수소개 바로가기 <i>→</i></span>
         </a>
-        <a href="job.html">
-          <span class="num">03</span>
-          <span class="txt">취업현황</span>
-          <span class="desc">광주광역시의 AI·실감미디어 정책과 연계하여 2030년까지 5,000명의 AI 전문인력을 양성하는 첨단 교육과정을 운영합니다.</span>
+
+        <a class="banner-box" href="job.html" data-num="03">
+          <div>
+            <div class="box-top">
+              <div class="box-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+                  <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+                </svg>
+              </div>
+              <span class="box-tag">CAREER</span>
+            </div>
+            <h3>취업현황</h3>
+            <p>졸업생 진출 기업과 예상 취업률, 50개 산학협력(MOU) 기관 및 지역 산업 연계를 확인하세요.</p>
+          </div>
+          <span class="box-link">취업현황 바로가기 <i>→</i></span>
         </a>
       </div>
     </div>
   </section>
 
-  <!-- 학생활동 팝업 -->
+  <!-- 상세 팝업 모달 -->
   <div class="modal" id="modal">
     <div class="modal-box">
       <button class="close" aria-label="닫기">&times;</button>
@@ -674,21 +1343,24 @@
     </div>
   </div>
 
+  <!-- 푸터 -->
   <footer>
-    <div class="wrap">
-      <strong>광주여자대학교 AI미디어콘텐츠학과</strong><br>
-      광주광역시 광산구 여대길 201 광주여자대학교<br>
-      © 2026 Gwangju Women's University. All Rights Reserved.
+    <div class="wrap footer-inner">
+      <img class="footer-logo" src="images/log2.png" alt="광주여자대학교 로고">
+      <div class="footer-info">
+        <strong>광주여자대학교 AI미디어콘텐츠학과</strong><br>
+        광주광역시 광산구 여대길 201 광주여자대학교<br>
+        © 2026 Gwangju Women's University. All Rights Reserved.
+      </div>
     </div>
   </footer>
 
   <script>
+    // 사이드 메뉴 열기/닫기
     function closeMenu() { document.body.classList.remove("menu-open"); }
-
     document.getElementById("menuBtn").addEventListener("click", () => document.body.classList.add("menu-open"));
     document.getElementById("menuClose").addEventListener("click", closeMenu);
     document.getElementById("menuOverlay").addEventListener("click", closeMenu);
-    document.addEventListener("keydown", e => { if (e.key === "Escape") closeMenu(); });
 
     document.querySelectorAll(".has-sub").forEach(li => {
       const toggle = li.querySelector(".sub-toggle");
@@ -699,126 +1371,56 @@
       }
     });
 
-    const nowPage = location.pathname.split("/").pop() || "team.html";
-    document.querySelectorAll(".menu-list a").forEach(a => {
-      if (a.getAttribute("href") === nowPage) {
-        a.classList.add("active");
-        if (a.closest(".submenu")) {
-          a.closest(".has-sub").classList.add("open");
-        }
-      }
-    });
-
-    // 이하 hero 슬라이드, activity, modal 스크립트는 기존과 동일
-    const banners = [
-      {
-        img: "images/banner.png",
-        small: "AI MEDIA CONTENTS",
-        title: "AI로 만들고,<br><span>콘텐츠로 연결하다.</span>",
-        desc: "인공지능과 창의적인 미디어 감각으로<br>미래 콘텐츠를 만드는 AI 크리에이터"
-      },
-      {
-        img: "images/banner2.jpg",
-        small: "STUDENT ACTIVITY",
-        title: "수상과 포트폴리오,<br><span>실력으로 증명하다.</span>",
-        desc: "학생들이 직접 만든 작품과<br>다양한 수상 실적을 확인해보세요"
-      },
-      {
-        img: "images/banner3.jpg",
-        small: "FUTURE CREATOR",
-        title: "미래를 만드는<br><span>AI 크리에이터</span>",
-        desc: "생성형 AI부터 영상·디자인까지<br>융합형 인재로 성장합니다"
-      }
-    ];
-
-    const hero = document.getElementById("hero");
+    // 히어로 배너 슬라이더
     const slidesEl = document.getElementById("slides");
+    const slideItems = document.querySelectorAll(".slide");
     const dotsEl = document.getElementById("dots");
-    const heroText = document.getElementById("heroText");
     let current = 0;
-    let timer;
 
-    slidesEl.innerHTML = banners.map(b =>
-      `<div class="slide" style="background-image: url('${b.img}')"></div>`
+    dotsEl.innerHTML = Array.from(slideItems).map((_, i) =>
+      `<button class="${i === 0 ? "active" : ""}" data-slide="${i}" aria-label="배너 ${i + 1}"></button>`
     ).join("");
 
-    dotsEl.innerHTML = banners.map((_, i) =>
-      `<button aria-label="${i + 1}번째 사진"></button>`
-    ).join("");
-
-    const dots = dotsEl.querySelectorAll("button");
-
-    function updateText(i) {
-      const b = banners[i];
-      heroText.innerHTML = `
-        <small>${b.small}</small>
-        <h1>${b.title}</h1>
-        <p>${b.desc}</p>
-      `;
-    }
-
-    function goTo(i) {
-      current = (i + banners.length) % banners.length;
+    function goSlide(idx) {
+      current = (idx + slideItems.length) % slideItems.length;
       slidesEl.style.transform = `translateX(-${current * 100}%)`;
-      dots.forEach((d, n) => d.classList.toggle("active", n === current));
-      updateText(current);
+      slideItems.forEach((s, i) => s.classList.toggle("active", i === current));
+      dotsEl.querySelectorAll("button").forEach((d, i) => d.classList.toggle("active", i === current));
     }
 
-    function startAuto() {
-      clearInterval(timer);
-      timer = setInterval(() => goTo(current + 1), 5000);
-    }
-
-    document.getElementById("prevSlide").addEventListener("click", () => { goTo(current - 1); startAuto(); });
-    document.getElementById("nextSlide").addEventListener("click", () => { goTo(current + 1); startAuto(); });
-    dots.forEach((d, i) => d.addEventListener("click", () => { goTo(i); startAuto(); }));
-
-    let startX = null;
-    hero.addEventListener("pointerdown", e => { startX = e.clientX; });
-    hero.addEventListener("pointerup", e => {
-      if (startX === null) return;
-      const diff = e.clientX - startX;
-      if (Math.abs(diff) > 50) {
-        goTo(diff < 0 ? current + 1 : current - 1);
-        startAuto();
-      }
-      startX = null;
+    document.getElementById("prevBtn").addEventListener("click", () => goSlide(current - 1));
+    document.getElementById("nextBtn").addEventListener("click", () => goSlide(current + 1));
+    dotsEl.addEventListener("click", e => {
+      if (e.target.dataset.slide !== undefined) goSlide(Number(e.target.dataset.slide));
     });
+    setInterval(() => goSlide(current + 1), 5500);
 
-    goTo(0);
-    startAuto();
-
+    // 학생활동 카드 팝업 데이터 (수상 / 행사 / 포트폴리오)
     const items = [
       {
         label: "AWARD",
-        cardTitle: "한국전자통신학회<br>우수논문상 수상",
-        title: "광주여자대학교 AI융합학과·AI미디어콘텐츠학과,<br>한국전자통신학회 가을철학술대회 우수논문상 수상",
+        title: "광주여자대학교 AI융합학과·AI미디어콘텐츠학과,<br>한국전자통신학회 봄철학술대회 우수논문상 수상",
         image: "images/award.jpg",
-        alt: "한국전자통신학회 우수논문상 수상 사진",
+        alt: "한국전자통신학회 우수논문상 수상 현장",
         content: [
-          "광주여자대학교 AI융합학과·AI미디어콘텐츠학과 학부생들이 한국전자통신학회가 주최한 ‘2026년 가을철종합학술대회’에 논문 1편을 투고해 우수논문상에 선정되는 성과를 거두었습니다.",
-          "이번 학술대회는 2026년 10월 30일부터 31일까지 여수 히든베이호텔에서 개최되었으며, AI융합학과와 AI미디어콘텐츠학과 2·3·4학년 학생들이 전공 교과 및 프로젝트 활동을 통해 연구한 결과를 논문으로 작성하여 발표했습니다.",
-          "우수논문상에 선정된 논문은 <strong>「RAG 기반 IT 개인 맞춤형 커리어 로드맵 추천 AI 에이전트 설계」</strong>입니다.",
-          "이번 성과는 생성형 AI, RAG, AI Agent 등 최신 인공지능 기술을 실제 문제 해결에 적용하고 연구 결과를 학술논문으로 발전시켰다는 점에서 의미가 큽니다."
+          "광주여자대학교(총장 이선재) AI융합학과·AI미디어콘텐츠학과 학부생들이 한국전자통신학회가 주최한 ‘2026년 봄철종합학술대회’에 논문 2편을 투고해 모두 우수논문상에 선정되었습니다.",
+          "수상 논문은 총 2편으로, <strong>▲「Agentic RAG를 활용한 사용자 맞춤 지능형 도서 추천 시스템 설계」</strong>(정혜은·김예진·이가은·안시은 학생, 최철웅 교수 지도)와 <strong>▲「Hybrid RAG 기반 캠퍼스 AI Agent 시스템 설계」</strong>(서우리·김채린·이고은·양예진 학생, 이철승 교수 지도)입니다.",
+          "학부생들이 생성형 AI, RAG, AI Agent 등 최신 인공지능 기술을 실제 문제 해결에 적용해 학술논문으로 발전시켰다는 점에서 의미가 큽니다."
         ]
       },
       {
-        label: "CAREER AWARD",
-        cardTitle: "3UP 직무분석 공모전<br>대상·우수상 수상",
-        title: "광주여자대학교 AI융합학과·AI미디어콘텐츠학과,<br>‘3UP 직무분석 공모전’ 대상·우수상 수상",
-        image: "images/award2.jpg",
-        alt: "3UP 직무분석 공모전 수상 사진",
+        label: "EVENT",
+        title: "광주여자대학교 AI미디어콘텐츠학과,<br>‘AI콘텐츠제작 직무코칭 및 멘토링 특강’ 진행",
+        image: "images/event1.jpg",
+        alt: "AI콘텐츠제작 직무코칭 및 멘토링 특강 현장 사진",
         content: [
-          "광주여자대학교 AI융합학과 및 AI미디어콘텐츠학과 재학생들이 교내 ‘3UP 직무분석 공모전’에서 각각 대상과 우수상을 수상하는 성과를 거두었습니다.",
-          "이번 공모전에서 AI융합학과 3학년 학생이 대상, AI미디어콘텐츠학과 2학년 학생이 우수상을 수상하며 전공 기반의 직무분석 역량과 진로 설계 능력을 보여주었습니다.",
-          "‘3UP 직무분석 공모전’은 재학생들이 자신의 진로와 연계된 희망 기업 및 직무를 직접 선정하고, 해당 기업과 직무에 대해 체계적으로 분석하는 프로그램입니다.",
-          "이번 공모전은 2026년 9월 9일부터 10월 14일까지 1~4학년 재학생을 대상으로 진행되었으며, 참가 학생들은 희망 기업과 직무 분석 결과를 다양한 형식의 자료로 제출했습니다.",
-          "학과는 앞으로도 학생들의 전공 역량이 실질적인 취업 경쟁력으로 이어질 수 있도록 진로 탐색과 취업역량강화 프로그램을 지속적으로 지원할 계획입니다."
+          "광주여자대학교(총장 이선재) AI미디어콘텐츠학과는 2026년 12월 2일 재학생을 대상으로 (주)페픽 한진영 주임을 초청해 <strong>‘AI콘텐츠제작 직무코칭 및 멘토링 특강’</strong>을 진행했습니다.",
+          "이번 특강은 홍보·마케팅·기획·콘텐츠 제작 현장의 생성형 AI 활용 사례를 배우고, 효과적인 프롬프트 작성법과 SNS 콘텐츠 제작 실습을 직접 경험할 수 있도록 마련되었습니다.",
+          "또한 현업 멘토의 피드백과 1:1 진로 상담을 통해 직무별 요구 역량을 파악하고, 학생들의 실무 활용 역량과 취업 준비 방향을 구체화하는 뜻깊은 시간이 되었습니다."
         ]
       },
       {
-        label: "PROMOTION VIDEO",
-        cardTitle: "AI미디어콘텐츠학과<br>홍보영상 작업",
+        label: "PORTFOLIO",
         title: "광주여자대학교<br>AI미디어콘텐츠학과 홍보영상",
         image: "images/promo.jpg",
         alt: "AI미디어콘텐츠학과 마스코트 이미래",
@@ -831,18 +1433,7 @@
       }
     ];
 
-    const list = document.getElementById("activityList");
     const modal = document.getElementById("modal");
-
-    list.innerHTML = items.map((item, i) => `
-      <button class="card" data-index="${i}">
-        <img src="${item.image}" alt="${item.alt}">
-        <span class="card-text">
-          <small>${item.label}</small>
-          <strong>${item.cardTitle}</strong>
-        </span>
-      </button>
-    `).join("");
 
     function openModal(i) {
       const item = items[i];
@@ -850,9 +1441,7 @@
       document.getElementById("modalTitle").innerHTML = item.title;
       document.getElementById("modalImage").src = item.image;
       document.getElementById("modalImage").alt = item.alt;
-      document.getElementById("modalContent").innerHTML =
-        item.content.map(text => `<p>${text}</p>`).join("");
-
+      document.getElementById("modalContent").innerHTML = item.content.map(t => `<p>${t}</p>`).join("");
       modal.classList.add("show");
       modal.scrollTop = 0;
       document.body.classList.add("modal-open");
@@ -863,13 +1452,9 @@
       document.body.classList.remove("modal-open");
     }
 
-    document.querySelectorAll(".card").forEach(card => {
-      card.addEventListener("click", () => openModal(card.dataset.index));
-    });
-
+    document.querySelectorAll(".card").forEach(c => c.addEventListener("click", () => openModal(c.dataset.index)));
     document.querySelector(".close").addEventListener("click", closeModal);
     modal.addEventListener("click", e => { if (e.target === modal) closeModal(); });
-
     document.addEventListener("keydown", e => {
       if (e.key === "Escape") {
         closeModal();
