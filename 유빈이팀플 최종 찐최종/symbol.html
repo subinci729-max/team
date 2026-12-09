@@ -1,0 +1,1720 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>학과상징 | 광주여자대학교 AI미디어콘텐츠학과</title>
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+
+  <style>
+    :root {
+      --primary: #09265a;
+      --primary-dark: #051329;
+      --accent: #2563eb;
+      --brand-blue: #2167dc;
+      --accent-light: #60a5fa;
+      --text-main: #111827;
+      --text-sub: #4b5563;
+      --bg-light: #f8fafc;
+      --border-color: #e5e7eb;
+      --radius-md: 14px;
+      --radius-lg: 22px;
+      --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, Arial, "Noto Sans KR", sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+      color: var(--text-main);
+      background-color: var(--bg-light);
+      word-break: keep-all;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body.menu-open { overflow: hidden; }
+
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+
+    .wrap {
+      width: min(1200px, calc(100% - 48px));
+      margin: auto;
+    }
+
+    /* ================= 헤더 (대학 공식 홈페이지 스타일) ================= */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      height: 84px;
+      background: #ffffff;
+      border-bottom: 1px solid var(--border-color);
+      transition: var(--transition);
+    }
+
+    header .wrap {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      flex-shrink: 0;
+    }
+
+    .logo img {
+      width: 46px;
+      height: 46px;
+      object-fit: contain;
+    }
+
+    .logo-text {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .logo-ko {
+      color: var(--primary);
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -0.6px;
+      line-height: 1.2;
+    }
+
+    .logo-ko span {
+      color: var(--accent);
+      margin-left: 3px;
+    }
+
+    .logo-en {
+      margin-top: 3px;
+      color: #6b7280;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.1px;
+      line-height: 1.2;
+    }
+
+    .header-right {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      gap: 36px;
+    }
+
+    .gnb {
+      height: 100%;
+      display: flex;
+      align-items: center;
+    }
+
+    .gnb-list {
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      align-items: center;
+    }
+
+    .gnb-item {
+      position: relative;
+      height: 100%;
+      width: 126px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .gnb-link {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #1f2937;
+      font-size: 16.5px;
+      font-weight: 700;
+      letter-spacing: -0.4px;
+      transition: color 0.2s ease;
+    }
+
+    .gnb-item:hover .gnb-link,
+    .gnb-link.active {
+      color: var(--primary);
+    }
+
+    .gnb-link::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      width: 0;
+      height: 3px;
+      background: var(--primary);
+      transform: translateX(-50%);
+      transition: width 0.25s ease;
+    }
+
+    .gnb-item:hover .gnb-link::after,
+    .gnb-link.active::after {
+      width: 64px;
+    }
+
+    /* 풀드롭 메가 메뉴 패널 */
+    .mega-drop {
+      position: absolute;
+      top: 84px;
+      left: 0;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.98);
+      border-bottom: 1px solid var(--border-color);
+      box-shadow: 0 18px 32px rgba(9, 38, 90, 0.07);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-6px);
+      pointer-events: none;
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    header:hover .mega-drop,
+    .gnb:focus-within ~ .mega-drop {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .mega-inner {
+      width: min(1200px, calc(100% - 48px));
+      margin: auto;
+      display: flex;
+      justify-content: flex-end;
+      padding: 22px 62px 28px 0;
+    }
+
+    .mega-col {
+      width: 126px;
+      margin: 0;
+      padding: 0 8px;
+      list-style: none;
+      text-align: center;
+      border-left: 1px solid #f1f5f9;
+    }
+
+    .mega-col:last-child {
+      border-right: 1px solid #f1f5f9;
+    }
+
+    .mega-col li + li {
+      margin-top: 6px;
+    }
+
+    .mega-col a {
+      display: block;
+      padding: 6px 4px;
+      color: var(--text-sub);
+      font-size: 14px;
+      font-weight: 500;
+      border-radius: 6px;
+      transition: all 0.2s ease;
+    }
+
+    .mega-col a:hover,
+    .mega-col a.active {
+      color: var(--accent);
+      font-weight: 700;
+      background: #f0f7ff;
+    }
+
+    .menu-btn {
+      width: 40px;
+      height: 40px;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary);
+      cursor: pointer;
+      border: 0;
+      border-radius: 8px;
+      background: transparent;
+      transition: background 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .menu-btn:hover {
+      background: #f1f5f9;
+    }
+
+    .burger {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      width: 22px;
+      height: 16px;
+    }
+
+    .burger i {
+      display: block;
+      width: 100%;
+      height: 2px;
+      border-radius: 2px;
+      background: currentColor;
+      transition: var(--transition);
+    }
+
+    .burger i:nth-child(2) {
+      width: 75%;
+      margin-left: auto;
+    }
+
+    .menu-btn:hover .burger i:nth-child(2) {
+      width: 100%;
+    }
+
+    /* ================= 슬라이드 전체메뉴 패널 ================= */
+    .menu-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 199;
+      background: rgba(5, 19, 41, 0.6);
+      backdrop-filter: blur(4px);
+      opacity: 0;
+      visibility: hidden;
+      transition: 0.35s ease;
+    }
+
+    .menu-panel {
+      position: fixed;
+      top: 0;
+      right: 0;
+      z-index: 200;
+      width: min(440px, 88vw);
+      height: 100%;
+      padding: 0 44px;
+      display: flex;
+      flex-direction: column;
+      color: #fff;
+      background: linear-gradient(160deg, #071938 0%, #040e21 100%);
+      box-shadow: -10px 0 40px rgba(0, 0, 0, 0.3);
+      transform: translateX(100%);
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      overflow-y: auto;
+    }
+
+    body.menu-open .menu-overlay { opacity: 1; visibility: visible; }
+    body.menu-open .menu-panel { transform: none; }
+
+    .menu-head {
+      height: 84px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .menu-head small {
+      color: var(--accent-light);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2px;
+    }
+
+    .menu-close {
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 28px;
+      line-height: 1;
+      cursor: pointer;
+      border: 0;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+      transition: var(--transition);
+    }
+
+    .menu-close:hover {
+      background: rgba(255, 255, 255, 0.2);
+      transform: rotate(90deg);
+    }
+
+    .menu-list {
+      margin: auto 0;
+      padding: 20px 0;
+      list-style: none;
+    }
+
+    .menu-list > li > a,
+    .menu-list > li > .sub-toggle {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 18px 0;
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 20px;
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+      border: 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      background: none;
+      transition: var(--transition);
+    }
+
+    .menu-list a span,
+    .menu-list .sub-toggle span {
+      color: var(--accent-light);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    .menu-list > li > a:hover,
+    .menu-list > li > a.active,
+    .menu-list > li > .sub-toggle:hover,
+    .menu-list > li.open > .sub-toggle {
+      color: #fff;
+      padding-left: 8px;
+    }
+
+    .arrow {
+      margin-left: auto;
+      font-size: 14px;
+      font-style: normal;
+      color: var(--accent-light);
+      transition: transform 0.3s ease;
+    }
+
+    .menu-list > li.open .arrow {
+      transform: rotate(180deg);
+    }
+
+    .submenu {
+      margin: 0;
+      padding: 0 0 0 34px;
+      list-style: none;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease, padding 0.35s ease;
+    }
+
+    .menu-list > li.open .submenu {
+      max-height: 300px;
+      padding: 12px 0 16px 34px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .submenu a {
+      display: block;
+      padding: 7px 0;
+      color: #94a3b8;
+      font-size: 15px;
+      font-weight: 500;
+      transition: var(--transition);
+    }
+
+    .submenu a:hover,
+    .submenu a.active {
+      color: var(--accent-light);
+      transform: translateX(4px);
+    }
+
+    .menu-foot {
+      padding: 24px 0;
+      color: #64748b;
+      font-size: 13px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    /* ================= 학과상징 히어로 ================= */
+    .symbol-hero {
+      position: relative;
+      padding: 96px 0 88px;
+      color: #fff;
+      text-align: center;
+      background: radial-gradient(circle at 20% 20%, #1d4ed8 0%, #09265a 48%, #040e21 100%);
+      overflow: hidden;
+    }
+
+    .symbol-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(96, 165, 250, 0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(96, 165, 250, 0.08) 1px, transparent 1px);
+      background-size: 42px 42px;
+      pointer-events: none;
+    }
+
+    .symbol-hero::after {
+      content: "";
+      position: absolute;
+      top: -30%;
+      right: -8%;
+      width: 560px;
+      height: 560px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(96, 165, 250, 0.25) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .symbol-hero .wrap {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      padding: 6px 16px;
+      margin-bottom: 16px;
+      color: #93c5fd;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 2.5px;
+      background: rgba(37, 99, 235, 0.3);
+      border: 1px solid rgba(147, 197, 253, 0.35);
+      border-radius: 999px;
+      backdrop-filter: blur(6px);
+    }
+
+    .symbol-hero h1 {
+      margin: 0 0 14px;
+      font-size: clamp(36px, 5vw, 54px);
+      font-weight: 900;
+      letter-spacing: -1.6px;
+      line-height: 1.18;
+      text-shadow: 0 6px 24px rgba(0, 0, 0, 0.28);
+    }
+
+    .symbol-hero p {
+      margin: 0 0 20px;
+      color: #dbeafe;
+      font-size: 18px;
+      font-weight: 400;
+    }
+
+    .breadcrumb {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: #93c5fd;
+      font-size: 13.5px;
+      font-weight: 500;
+    }
+
+    .breadcrumb a:hover {
+      color: #fff;
+      text-decoration: underline;
+    }
+
+    /* ================= 세그먼트 탭 내비게이션 ================= */
+    .tabs-bar {
+      position: relative;
+      z-index: 5;
+      margin-top: -30px;
+      margin-bottom: 20px;
+    }
+
+    .symbol-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      width: fit-content;
+      margin: 0 auto;
+      padding: 8px;
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: 999px;
+      box-shadow: 0 14px 32px rgba(9, 38, 90, 0.1);
+    }
+
+    .symbol-tabs button {
+      padding: 13px 34px;
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+      border: 0;
+      border-radius: 999px;
+      background: transparent;
+      color: var(--text-sub);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .symbol-tabs button:hover:not(.active) {
+      color: var(--primary);
+      background: #f1f5f9;
+    }
+
+    .symbol-tabs button.active {
+      color: #ffffff;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.35);
+    }
+
+    /* ================= 탭 콘텐츠 전환 ================= */
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .symbol-section {
+      display: none;
+      padding: 44px 0 96px;
+    }
+
+    .symbol-section.active {
+      display: block;
+      animation: fadeSlideUp 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .sec-head {
+      margin-bottom: 32px;
+    }
+
+    .sec-kicker {
+      display: inline-block;
+      color: var(--accent);
+      font-size: 12.5px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .sec-title {
+      margin: 0;
+      color: var(--primary);
+      font-size: 32px;
+      font-weight: 900;
+      letter-spacing: -0.8px;
+    }
+
+    /* ================= UI (SYMBOL · LOGO · SIGNATURE) 쇼케이스 ================= */
+    .brand-card {
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 48px;
+      box-shadow: 0 14px 36px rgba(9, 38, 90, 0.06);
+    }
+
+    .logo-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.35fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .symbol-stage {
+      position: relative;
+      height: 100%;
+      min-height: 360px;
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--radius-md);
+      background-color: #f8fbff;
+      background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+      background-size: 20px 20px;
+      border: 1px solid #dbeafe;
+      overflow: hidden;
+    }
+
+    .symbol-stage::before {
+      content: "";
+      position: absolute;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(33, 103, 220, 0.14) 0%, transparent 70%);
+    }
+
+    .symbol-stage img {
+      position: relative;
+      z-index: 1;
+      max-width: 250px;
+      width: 100%;
+      height: auto;
+      filter: drop-shadow(0 14px 24px rgba(9, 38, 90, 0.14));
+      transition: transform 0.4s ease;
+    }
+
+    .symbol-stage:hover img {
+      transform: scale(1.05);
+    }
+
+    .symbol-caption {
+      position: relative;
+      z-index: 1;
+      margin-top: 22px;
+      padding: 5px 14px;
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid #dbeafe;
+      border-radius: 999px;
+    }
+
+    .logo-right .intro-text {
+      margin: 0 0 24px;
+      color: var(--text-sub);
+      font-size: 17px;
+      line-height: 1.8;
+    }
+
+    .meaning-list {
+      display: grid;
+      gap: 16px;
+      margin-bottom: 26px;
+    }
+
+    .meaning-item {
+      padding: 20px 24px;
+      background: #f8fafc;
+      border-left: 4px solid var(--brand-blue);
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      transition: var(--transition);
+    }
+
+    .meaning-item:hover {
+      background: #f0f7ff;
+      transform: translateX(4px);
+    }
+
+    .meaning-item strong {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--primary);
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    .meaning-item p {
+      margin: 0;
+      color: var(--text-sub);
+      font-size: 15.5px;
+      line-height: 1.7;
+    }
+
+    .color-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 16px 22px;
+      background: #f8fbff;
+      border: 1px solid #dbeafe;
+      border-radius: var(--radius-md);
+    }
+
+    .color-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .color-chip {
+      width: 58px;
+      height: 58px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #2167dc 0%, #09265a 100%);
+      box-shadow: 0 8px 18px rgba(33, 103, 220, 0.35);
+      flex-shrink: 0;
+    }
+
+    .color-meta small {
+      display: block;
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+    }
+
+    .color-meta span {
+      color: var(--primary);
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+    }
+
+    .copy-btn {
+      padding: 9px 16px;
+      color: var(--brand-blue);
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid #bfdbfe;
+      border-radius: 8px;
+      background: #fff;
+      transition: var(--transition);
+    }
+
+    .copy-btn:hover {
+      color: #fff;
+      background: var(--brand-blue);
+      border-color: var(--brand-blue);
+    }
+
+    .identity-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 28px;
+      margin-top: 36px;
+    }
+
+    .identity-box {
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 36px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 12px 30px rgba(9, 38, 90, 0.05);
+      transition: var(--transition);
+    }
+
+    .identity-box:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 40px rgba(9, 38, 90, 0.1);
+    }
+
+    .identity-stage {
+      flex: 1;
+      min-height: 220px;
+      margin-top: 20px;
+      padding: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--radius-md);
+      background-color: #f8fafc;
+      background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+      background-size: 18px 18px;
+      border: 1px solid #e2e8f0;
+    }
+
+    .identity-stage img {
+      max-width: 100%;
+      max-height: 150px;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+    }
+
+    /* ================= 마스코트 섹션 (코잉이 스포트라이트 쇼케이스) ================= */
+    .mascot-showcase {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 44px;
+      align-items: center;
+      padding: 56px;
+      margin-bottom: 48px;
+      color: #fff;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(135deg, #051329 0%, #09265a 52%, #1d4ed8 100%);
+      box-shadow: 0 22px 48px rgba(9, 38, 90, 0.22);
+      overflow: hidden;
+    }
+
+    .mascot-showcase::before {
+      content: "COING";
+      position: absolute;
+      right: -20px;
+      bottom: -36px;
+      font-size: 160px;
+      font-weight: 900;
+      letter-spacing: -4px;
+      color: rgba(255, 255, 255, 0.04);
+      pointer-events: none;
+    }
+
+    .mascot-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      margin-bottom: 18px;
+      color: #93c5fd;
+      font-size: 12.5px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      background: rgba(37, 99, 235, 0.35);
+      border: 1px solid rgba(147, 197, 253, 0.35);
+      border-radius: 999px;
+    }
+
+    .mascot-name {
+      margin: 0 0 12px;
+      font-size: clamp(36px, 4.5vw, 50px);
+      font-weight: 900;
+      letter-spacing: -1.2px;
+      line-height: 1.15;
+    }
+
+    .mascot-name span {
+      color: #60a5fa;
+      font-weight: 800;
+    }
+
+    .mascot-sub {
+      display: inline-block;
+      padding: 6px 16px;
+      margin-bottom: 24px;
+      color: #09265a;
+      font-size: 16px;
+      font-weight: 800;
+      background: #93c5fd;
+      border-radius: 8px;
+    }
+
+    .mascot-desc {
+      margin: 0;
+      color: #e2e8f0;
+      font-size: 17px;
+      line-height: 1.85;
+    }
+
+    @keyframes mascotFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .mascot-stage {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .mascot-stage::before {
+      content: "";
+      position: absolute;
+      width: 340px;
+      height: 340px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(96, 165, 250, 0.35) 0%, rgba(37, 99, 235, 0.08) 55%, transparent 72%);
+    }
+
+    .mascot-stage img {
+      position: relative;
+      z-index: 1;
+      max-width: 390px;
+      width: 100%;
+      height: auto;
+      filter: drop-shadow(0 22px 32px rgba(0, 0, 0, 0.38));
+      animation: mascotFloat 4s ease-in-out infinite;
+    }
+
+    .mascot-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .mascot-item {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      padding: 30px 32px;
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 10px 28px rgba(9, 38, 90, 0.05);
+      transition: var(--transition);
+    }
+
+    .mascot-item:hover {
+      transform: translateY(-6px);
+      border-color: #93c5fd;
+      box-shadow: 0 20px 38px rgba(37, 99, 235, 0.14);
+    }
+
+    .mascot-thumb {
+      position: relative;
+      width: 120px;
+      height: 120px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      padding: 5px;
+      background: linear-gradient(135deg, #2167dc, #60a5fa);
+      box-shadow: 0 10px 22px rgba(33, 103, 220, 0.22);
+    }
+
+    .mascot-thumb img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      background: #fff;
+      display: block;
+    }
+
+    .mascot-num {
+      position: absolute;
+      top: -4px;
+      left: -4px;
+      width: 32px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 800;
+      background: var(--primary);
+      border: 2px solid #fff;
+      border-radius: 50%;
+    }
+
+    .mascot-info h3 {
+      margin: 0 0 8px;
+      color: var(--primary);
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.4px;
+    }
+
+    .mascot-info p {
+      margin: 0;
+      color: var(--text-sub);
+      font-size: 16px;
+      line-height: 1.65;
+    }
+
+    /* ================= 캐릭터 섹션 (전체 가족사진 + 개별 프로필 & 스토리) ================= */
+    .family-showcase {
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      margin-bottom: 56px;
+      box-shadow: 0 18px 40px rgba(9, 38, 90, 0.08);
+    }
+
+    .family-visual {
+      position: relative;
+      background: linear-gradient(180deg, #f8fafc 0%, #eef2f7 100%);
+      overflow: hidden;
+    }
+
+    .family-visual img {
+      display: block;
+      width: 100%;
+      max-height: 540px;
+      object-fit: cover;
+      object-position: center 45%;
+    }
+
+    .family-tag {
+      position: absolute;
+      top: 22px;
+      left: 24px;
+      padding: 7px 16px;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 1.8px;
+      background: rgba(9, 38, 90, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 999px;
+      backdrop-filter: blur(8px);
+    }
+
+    .family-caption {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 28px 36px;
+      background: #ffffff;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .family-caption h3 {
+      margin: 0 0 6px;
+      color: var(--primary);
+      font-size: 23px;
+      font-weight: 900;
+      letter-spacing: -0.5px;
+    }
+
+    .family-caption p {
+      margin: 0;
+      color: var(--text-sub);
+      font-size: 15.5px;
+    }
+
+    .family-pills {
+      display: flex;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .family-pills span {
+      padding: 7px 14px;
+      color: var(--primary);
+      font-size: 13.5px;
+      font-weight: 700;
+      background: #f0f7ff;
+      border: 1px solid #dbeafe;
+      border-radius: 999px;
+    }
+
+    .char-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .char-card {
+      display: flex;
+      flex-direction: column;
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: 0 12px 30px rgba(9, 38, 90, 0.06);
+      transition: var(--transition);
+    }
+
+    .char-card:hover {
+      transform: translateY(-8px);
+      border-color: #93c5fd;
+      box-shadow: 0 22px 44px rgba(37, 99, 235, 0.14);
+    }
+
+    .char-visual {
+      position: relative;
+      height: 290px;
+      padding: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at 50% 45%, #ffffff 0%, #f1f5fb 75%, #e2eaf6 100%);
+      border-bottom: 1px solid var(--border-color);
+      overflow: hidden;
+    }
+
+    .char-visual img {
+      max-width: 100%;
+      max-height: 230px;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    .char-card:hover .char-visual img {
+      transform: scale(1.06);
+    }
+
+    .char-no {
+      position: absolute;
+      top: 18px;
+      left: 20px;
+      padding: 4px 11px;
+      color: var(--primary);
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid #dbeafe;
+      border-radius: 999px;
+    }
+
+    .char-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      padding: 30px 28px 32px;
+    }
+
+    .char-role {
+      display: inline-block;
+      width: fit-content;
+      padding: 4px 11px;
+      margin-bottom: 10px;
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 800;
+      background: #eff6ff;
+      border-radius: 6px;
+    }
+
+    .char-name {
+      margin: 0 0 16px;
+      color: var(--primary);
+      font-size: 25px;
+      font-weight: 900;
+      letter-spacing: -0.5px;
+    }
+
+    .char-name span {
+      margin-left: 6px;
+      color: #64748b;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .char-story {
+      flex: 1;
+      padding: 18px 20px;
+      background: #f8fafc;
+      border-radius: var(--radius-md);
+      border-left: 3px solid var(--brand-blue);
+    }
+
+    .char-story strong {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--primary);
+      font-size: 12.5px;
+      font-weight: 800;
+      letter-spacing: 1px;
+    }
+
+    .char-story p {
+      margin: 0;
+      color: var(--text-sub);
+      font-size: 15px;
+      line-height: 1.75;
+    }
+
+    .char-story p + p {
+      margin-top: 8px;
+    }
+
+    .char-note {
+      display: block;
+      margin-top: 10px;
+      color: var(--accent);
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+
+    /* ================= 푸터 ================= */
+    footer {
+      padding: 48px 0;
+      color: #94a3b8;
+      font-size: 14px;
+      line-height: 1.85;
+      background: var(--primary-dark);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .footer-logo {
+      height: 54px;
+      width: auto;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+
+    .footer-info strong {
+      display: inline-block;
+      margin-bottom: 4px;
+      color: #fff;
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    /* ================= 반응형 미디어 쿼리 ================= */
+    @media (max-width: 1060px) {
+      .gnb,
+      .mega-drop { display: none !important; }
+      .char-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 960px) {
+      .logo-grid,
+      .mascot-showcase {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+      .identity-grid,
+      .mascot-grid {
+        grid-template-columns: 1fr;
+      }
+      .family-caption {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .wrap { width: calc(100% - 32px); }
+      header { height: 72px; }
+      .logo { gap: 9px; }
+      .logo img { width: 38px; height: 38px; }
+      .logo-ko { font-size: 16px; }
+      .logo-en { font-size: 9.5px; }
+      .menu-panel { padding: 0 28px; }
+
+      .symbol-hero { padding: 72px 0 68px; }
+      .symbol-tabs { width: 100%; justify-content: space-between; }
+      .symbol-tabs button { flex: 1; padding: 12px 10px; font-size: 15px; }
+
+      .brand-card { padding: 28px 20px; }
+      .symbol-stage { min-height: 260px; padding: 28px; }
+      .mascot-showcase { padding: 36px 24px; }
+      .mascot-item { flex-direction: column; text-align: center; padding: 28px 20px; }
+      .color-card { flex-direction: column; align-items: flex-start; }
+
+      .char-grid { grid-template-columns: 1fr; }
+      .family-caption { padding: 22px 20px; }
+      .family-pills { flex-wrap: wrap; }
+      .char-visual { height: 240px; }
+
+      .footer-inner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+      }
+      .footer-logo { height: 46px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 헤더 -->
+  <header>
+    <div class="wrap">
+      <a class="logo" href="team.html">
+        <img src="images/log.png" alt="광주여자대학교 로고">
+        <div class="logo-text">
+          <div class="logo-ko">광주여자대학교 <span>AI미디어콘텐츠학과</span></div>
+          <div class="logo-en">Kwangju Women's University · Dept. of AI Media Contents</div>
+        </div>
+      </a>
+
+      <div class="header-right">
+        <nav class="gnb" aria-label="주요 메뉴">
+          <ul class="gnb-list">
+            <li class="gnb-item"><a class="gnb-link" href="team.html">홈</a></li>
+            <li class="gnb-item"><a class="gnb-link" href="award.html">학생활동</a></li>
+            <li class="gnb-item"><a class="gnb-link active" href="symbol.html">학과상징</a></li>
+            <li class="gnb-item"><a class="gnb-link" href="professor.html">교수진 소개</a></li>
+            <li class="gnb-item"><a class="gnb-link" href="job.html">취업현황</a></li>
+          </ul>
+        </nav>
+
+        <button class="menu-btn" id="menuBtn" aria-label="전체메뉴 열기" title="전체메뉴">
+          <span class="burger"><i></i><i></i><i></i></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 풀드롭 메가 메뉴 -->
+    <div class="mega-drop">
+      <div class="mega-inner">
+        <ul class="mega-col">
+          <li><a href="team.html">학과 홈</a></li>
+        </ul>
+        <ul class="mega-col">
+          <li><a href="award.html">수상</a></li>
+          <li><a href="event.html">행사</a></li>
+          <li><a href="portfolio.html">포트폴리오</a></li>
+        </ul>
+        <ul class="mega-col">
+          <li><a href="symbol.html" data-tab-link="logo">UI</a></li>
+          <li><a href="symbol.html" data-tab-link="mascot">마스코트</a></li>
+          <li><a href="symbol.html" data-tab-link="character">캐릭터</a></li>
+        </ul>
+        <ul class="mega-col">
+          <li><a href="professor.html">교수진 소개</a></li>
+        </ul>
+        <ul class="mega-col">
+          <li><a href="job.html#graduates">졸업생 현황</a></li>
+          <li><a href="job.html#expected">예상 취업률</a></li>
+          <li><a href="job.html#mou">산학협력(MOU)</a></li>
+          <li><a href="job.html#industry">지역산업 연계</a></li>
+        </ul>
+      </div>
+    </div>
+  </header>
+
+  <!-- 전체메뉴 슬라이드 패널 -->
+  <div class="menu-overlay" id="menuOverlay"></div>
+  <nav class="menu-panel">
+    <div class="menu-head">
+      <small>SITE MAP</small>
+      <button class="menu-close" id="menuClose" aria-label="메뉴 닫기">&times;</button>
+    </div>
+    <ul class="menu-list">
+      <li><a href="team.html"><span>01</span>홈</a></li>
+      <li class="has-sub">
+        <button type="button" class="sub-toggle"><span>02</span>학생활동 <i class="arrow">▾</i></button>
+        <ul class="submenu">
+          <li><a href="award.html">· 수상</a></li>
+          <li><a href="event.html">· 행사</a></li>
+          <li><a href="portfolio.html">· 포트폴리오</a></li>
+        </ul>
+      </li>
+      <li class="has-sub open">
+        <button type="button" class="sub-toggle"><span>03</span>학과상징 <i class="arrow">▾</i></button>
+        <ul class="submenu">
+          <li><a href="symbol.html" class="active" data-tab-link="logo">· UI</a></li>
+          <li><a href="symbol.html" data-tab-link="mascot">· 마스코트</a></li>
+          <li><a href="symbol.html" data-tab-link="character">· 캐릭터</a></li>
+        </ul>
+      </li>
+      <li><a href="professor.html"><span>04</span>교수진 소개</a></li>
+      <li class="has-sub">
+        <button type="button" class="sub-toggle"><span>05</span>취업현황 <i class="arrow">▾</i></button>
+        <ul class="submenu">
+          <li><a href="job.html#graduates">· 졸업생 현황</a></li>
+          <li><a href="job.html#expected">· 예상 취업률</a></li>
+          <li><a href="job.html#mou">· 산학협력(MOU)</a></li>
+          <li><a href="job.html#industry">· 지역산업 연계</a></li>
+        </ul>
+      </li>
+    </ul>
+    <div class="menu-foot">광주여자대학교 AI미디어콘텐츠학과</div>
+  </nav>
+
+  <!-- 히어로 -->
+  <div class="symbol-hero">
+    <div class="wrap">
+      <div class="hero-badge">BRAND IDENTITY</div>
+      <h1>학과상징</h1>
+      <p>AI미디어콘텐츠학과의 비전과 정체성을 담은 공식 브랜드 아이덴티티</p>
+      <div class="breadcrumb"><a href="team.html">HOME</a> &gt; 학과상징</div>
+    </div>
+  </div>
+
+  <!-- 탭 메뉴 -->
+  <div class="wrap tabs-bar">
+    <div class="symbol-tabs">
+      <button class="tab-btn active" data-target="logo">UI · 심볼</button>
+      <button class="tab-btn" data-target="mascot">마스코트</button>
+      <button class="tab-btn" data-target="character">캐릭터</button>
+    </div>
+  </div>
+
+  <!-- 1. UI 섹션 -->
+  <section id="logo" class="symbol-section active">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-kicker">DEPARTMENT SYMBOL</span>
+        <h2 class="sec-title">SYMBOL</h2>
+      </div>
+
+      <div class="brand-card">
+        <div class="logo-grid">
+          <div class="symbol-stage">
+            <img src="images/log.png" alt="AI미디어콘텐츠학과 심볼">
+            <span class="symbol-caption">OFFICIAL EMBLEM</span>
+          </div>
+
+          <div class="logo-right">
+            <p class="intro-text">
+              AI미디어콘텐츠학과의 로고는 인공지능(AI)과 미디어 콘텐츠의 융합을 바탕으로 제작되었으며, 창의적인 아이디어와 첨단 기술을 통해 새로운 가능성을 만들어 나가는 학과의 정체성을 담고 있습니다.
+            </p>
+
+            <div class="meaning-list">
+              <div class="meaning-item">
+                <strong>기술과 창의성의 만남 “AI &amp; MEDIA”</strong>
+                <p>로고의 파란색은 신뢰와 지성, 미래지향적인 기술을 상징하며, 원형 테두리는 학과 구성원들의 연결과 화합을 의미합니다. 이를 통해 함께 성장하며 미래를 만들어 나가는 학과의 모습을 표현했습니다.</p>
+              </div>
+
+              <div class="meaning-item">
+                <strong>새로운 콘텐츠의 시작 “PLAY &amp; PIXEL”</strong>
+                <p>AI 글자 안에 담긴 재생 버튼은 영상과 미디어 콘텐츠 제작을 의미하며, 주변의 사각형 요소는 디지털 픽셀과 다양한 콘텐츠의 확장 가능성을 나타냅니다.</p>
+              </div>
+            </div>
+
+            <div class="color-card">
+              <div class="color-left">
+                <div class="color-chip"></div>
+                <div class="color-meta">
+                  <small>PRIMARY BRAND COLOR</small>
+                  <span>"코잉블루"</span>
+                </div>
+              </div>
+              <button type="button" class="copy-btn" id="copyColorBtn">HEX 복사</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LOGO & SIGNATURE 쇼케이스 -->
+      <div class="identity-grid">
+        <div class="identity-box">
+          <span class="sec-kicker">WORDMARK</span>
+          <h2 class="sec-title">LOGO</h2>
+          <div class="identity-stage">
+            <img src="images/logo.png" alt="AI미디어콘텐츠학과 LOGO">
+          </div>
+        </div>
+
+        <div class="identity-box">
+          <span class="sec-kicker">UNIVERSITY SIGNATURE</span>
+          <h2 class="sec-title">SIGNATURE</h2>
+          <div class="identity-stage">
+            <img src="images/signature.png" alt="광주여자대학교 Signature">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. 마스코트 섹션 (코잉이) -->
+  <section id="mascot" class="symbol-section">
+    <div class="wrap">
+      <!-- 스포트라이트 히어로 카드 -->
+      <div class="mascot-showcase">
+        <div>
+          <div class="mascot-badge">OFFICIAL MASCOT</div>
+          <h2 class="mascot-name">코잉 <span>(COING)</span></h2>
+          <div class="mascot-sub">코딩(Coding) + ing</div>
+          <p class="mascot-desc">
+            AI와 미디어를 사랑하는 명랑한 고양이, <strong>코잉</strong>.<br>
+            언제나 새로운 콘텐츠를 만들어내는 밝은 에너지와 창의성을 상징하며, 학과 구성원들의 든든한 친구이자 영감의 원천이 되어줍니다.
+          </p>
+        </div>
+
+        <div class="mascot-stage">
+          <img src="images/coing.png" alt="AI미디어콘텐츠학과 마스코트 코잉">
+        </div>
+      </div>
+
+      <!-- 4가지 특징 카드 -->
+      <div class="sec-head">
+        <span class="sec-kicker">CHARACTERISTICS</span>
+        <h2 class="sec-title">코잉이 디자인 포인트</h2>
+      </div>
+
+      <div class="mascot-grid">
+        <div class="mascot-item">
+          <div class="mascot-thumb">
+            <span class="mascot-num">01</span>
+            <img src="images/coing_cat.png" alt="고양이의 모습">
+          </div>
+          <div class="mascot-info">
+            <h3>고양이의 모습</h3>
+            <p>누구에게나 친근하고 사랑받는 귀여운 고양이 캐릭터로 학과의 다정한 이미지를 담았습니다.</p>
+          </div>
+        </div>
+
+        <div class="mascot-item">
+          <div class="mascot-thumb">
+            <span class="mascot-num">02</span>
+            <img src="images/coing_headset.png" alt="헤드셋">
+          </div>
+          <div class="mascot-info">
+            <h3>헤드셋</h3>
+            <p>첨단 디지털 기술과 사운드·영상 등 다채로운 미디어 소통 역량을 표현합니다.</p>
+          </div>
+        </div>
+
+        <div class="mascot-item">
+          <div class="mascot-thumb">
+            <span class="mascot-num">03</span>
+            <img src="images/coing_jacket.png" alt="학과 점퍼(과잠)">
+          </div>
+          <div class="mascot-info">
+            <h3>학과 점퍼(과잠)</h3>
+            <p>광주여자대학교 AI미디어콘텐츠학과 학생들의 소속감과 자부심을 상징합니다.</p>
+          </div>
+        </div>
+
+        <div class="mascot-item">
+          <div class="mascot-thumb">
+            <span class="mascot-num">04</span>
+            <img src="images/coing_active.png" alt="활발하고 호기심 많은 성격">
+          </div>
+          <div class="mascot-info">
+            <h3>활발하고 호기심 많은 성격</h3>
+            <p>새로운 AI 기술과 창의적인 콘텐츠 제작에 끊임없이 도전하는 밝은 에너지를 나타냅니다.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. 캐릭터 섹션 (전체 가족사진 + 개별 캐릭터 프로필 & 스토리) -->
+  <section id="character" class="symbol-section">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-kicker">CHARACTER UNIVERSE</span>
+        <h2 class="sec-title">AI미디어콘텐츠학과 캐릭터</h2>
+      </div>
+
+      <!-- 전체 가족사진 쇼케이스 -->
+      <div class="family-showcase">
+        <div class="family-visual">
+          <span class="family-tag">CHARACTER FAMILY</span>
+          <img src="images/캐릭터.png" alt="코잉, 아잉, 토·크·니 전체 가족사진">
+        </div>
+        <div class="family-caption">
+          <div>
+            <h3>코잉이와 친구들</h3>
+            <p>AI미디어콘텐츠학과의 세계관 속에서 함께 성장하고 모험하는 세 친구를 소개합니다.</p>
+          </div>
+          <div class="family-pills">
+            <span>#코잉</span>
+            <span>#아잉</span>
+            <span>#토·크·니</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 개별 캐릭터 프로필 & 스토리 카드 -->
+      <div class="sec-head">
+        <span class="sec-kicker">PROFILE &amp; STORY</span>
+        <h2 class="sec-title">캐릭터 소개</h2>
+      </div>
+
+      <div class="char-grid">
+        <!-- 01. 코잉이 -->
+        <article class="char-card">
+          <div class="char-visual">
+            <span class="char-no">CHARACTER 01</span>
+            <img src="images/코잉이.png" alt="코잉(COING) 프로필">
+          </div>
+          <div class="char-body">
+            <span class="char-role">대표 마스코트</span>
+            <h3 class="char-name">코잉 <span>(COING)</span></h3>
+            <div class="char-story">
+              <strong>STORY</strong>
+              <p>광주여자대학교 AI미디어콘텐츠학과의 대표 마스코트입니다.</p>
+              <p>떨어진 데이터 조각에서 태어났으며, 가끔 정전이 되지만 토크니들의 응원과 토크니들이 나눠주는 조각을 통해 힘을 되찾습니다. 오늘도 열심히 코딩에 대해 정진해 나가는 중입니다.</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- 02. 아잉이 -->
+        <article class="char-card">
+          <div class="char-visual">
+            <span class="char-no">CHARACTER 02</span>
+            <img src="images/아잉.png" alt="아잉 아기 로봇 펫 프로필">
+          </div>
+          <div class="char-body">
+            <span class="char-role">아기 로봇 펫</span>
+            <h3 class="char-name">아잉 <span>(AING)</span></h3>
+            <div class="char-story">
+              <strong>STORY</strong>
+              <p>언제부턴가 코잉이의 옆을 졸졸 따라다니는 아기 로봇입니다.</p>
+              <p>토크니들을 잡아먹으려 따라다니지만 코잉이가 늘 잘 말리고 있습니다. 기분이 좋아도 얼굴 표정은 변하지 않지만, 꼬리가 살살 흔들리며 마음을 표현합니다.</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- 03. 토크니 -->
+        <article class="char-card">
+          <div class="char-visual">
+            <span class="char-no">CHARACTER 03</span>
+            <img src="images/토·크·니.png" alt="토·크·니(K·T·N) 프로필">
+          </div>
+          <div class="char-body">
+            <span class="char-role">친구이자 활력소</span>
+            <h3 class="char-name">토·크·니 <span>(K · T · N)</span></h3>
+            <div class="char-story">
+              <strong>STORY</strong>
+              <p>코잉이가 능력을 발휘할 수 있도록 옆에서 힘을 주는 존재입니다.</p>
+              <p>정진해 나가는 코잉이의 모습을 동경하며 곁을 따라다니는 친구이자 펫으로, 자신의 몸을 떼어 나눠주기도 하며 코잉이가 이를 섭취할 시 힘이 2배가 됩니다.</p>
+              <span class="char-note">※ 떼어준 몸은 하루가 지나면 다시 자라납니다.</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 푸터 -->
+  <footer>
+    <div class="wrap footer-inner">
+      <img class="footer-logo" src="images/log2.png" alt="광주여자대학교 로고">
+      <div class="footer-info">
+        <strong>광주여자대학교 AI미디어콘텐츠학과</strong><br>
+        광주광역시 광산구 여대길 201 광주여자대학교<br>
+        © 2026 Gwangju Women's University. All Rights Reserved.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function closeMenu() { document.body.classList.remove("menu-open"); }
+    document.getElementById("menuBtn").addEventListener("click", () => document.body.classList.add("menu-open"));
+    document.getElementById("menuClose").addEventListener("click", closeMenu);
+    document.getElementById("menuOverlay").addEventListener("click", closeMenu);
+
+    document.querySelectorAll(".has-sub").forEach(li => {
+      const toggle = li.querySelector(".sub-toggle");
+      if (toggle) toggle.addEventListener("click", () => li.classList.toggle("open"));
+    });
+
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const sections = document.querySelectorAll('.symbol-section');
+
+    function activateTab(targetId) {
+      tabBtns.forEach(b => b.classList.toggle('active', b.dataset.target === targetId));
+      sections.forEach(sec => sec.classList.toggle('active', sec.id === targetId));
+    }
+
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => activateTab(btn.dataset.target));
+    });
+
+    // 드롭다운/사이드 메뉴 내 서브링크 클릭 시 해당 탭 바로 열기
+    document.querySelectorAll('[data-tab-link]').forEach(link => {
+      link.addEventListener('click', e => {
+        e.preventDefault();
+        activateTab(link.dataset.tabLink);
+        closeMenu();
+        window.scrollTo({ top: 240, behavior: 'smooth' });
+      });
+    });
+
+    // 브랜드 컬러 복사 기능
+    const copyBtn = document.getElementById("copyColorBtn");
+    if (copyBtn) {
+      copyBtn.addEventListener("click", () => {
+        navigator.clipboard.writeText("#2167dc");
+        copyBtn.textContent = "복사 완료!";
+        setTimeout(() => { copyBtn.textContent = "HEX 복사"; }, 1800);
+      });
+    }
+
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") closeMenu();
+    });
+  </script>
+</body>
+</html>
